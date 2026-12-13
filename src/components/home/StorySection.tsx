@@ -1,0 +1,136 @@
+"use client";
+
+import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { EDITORIAL_EASE } from "@/components/motion/MotionPrimitives";
+import { DotLink } from "@/components/ui/Button";
+
+// WebGL only exists in the browser.
+const StoryCanvas = dynamic(() => import("@/components/three/StoryCanvas"), {
+  ssr: false,
+  loading: () => null,
+});
+
+const CHAPTERS = [
+  {
+    key: "Capital",
+    lead: "Every digital asset",
+    accent: "starts with an owner.",
+    body: "You bring the store, the site, or the capital to build one. At first it is a single, promising object with a lot of loose potential around it.",
+  },
+  {
+    key: "Capability",
+    lead: "Capability gives it",
+    accent: "structure.",
+    body: "We surround it with routines: listing standards, supplier checks, editorial plans and policy compliance, all agreed in writing.",
+  },
+  {
+    key: "Operations",
+    lead: "Daily operations",
+    accent: "keep it moving.",
+    body: "Orders shipped, pages published, issues handled. The routine runs every day, without landing on your desk.",
+  },
+  {
+    key: "Reporting",
+    lead: "Reporting makes it",
+    accent: "visible.",
+    body: "Each period you see what was done, how the asset is doing and what comes next. Plain language, no inflated numbers.",
+  },
+];
+
+export function StorySection() {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { margin: "200px 0px" });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const [chapter, setChapter] = useState(0);
+  const bar = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const c = Math.min(CHAPTERS.length - 1, Math.floor(v * CHAPTERS.length));
+    setChapter((prev) => (prev === c ? prev : c));
+  });
+
+  const current = CHAPTERS[chapter];
+
+  return (
+    <section
+      ref={ref}
+      id="story"
+      data-surface="dark"
+      aria-label="How Crestora Digital works, in four chapters"
+      className="relative h-[460vh] bg-[#0A1426]"
+    >
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        {/* depth: a soft teal glow behind the object */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(45% 55% at 68% 50%, rgba(47,190,160,0.16) 0%, rgba(47,190,160,0) 70%), radial-gradient(80% 60% at 50% 110%, rgba(27,48,82,0.9) 0%, rgba(10,20,38,0) 70%), #0A1426",
+          }}
+        />
+        <div className="absolute inset-0">
+          <StoryCanvas progress={scrollYProgress} active={inView} />
+        </div>
+
+        {/* chapter text */}
+        <div className="pointer-events-none relative z-10 mx-auto flex h-full w-full max-w-[1440px] flex-col justify-end px-6 pb-16 sm:px-10 md:justify-center md:pb-0 lg:px-16">
+          <div className="pointer-events-auto max-w-[520px] rounded-[2px] bg-[#0A1426]/90 p-5 md:bg-transparent md:p-0">
+            <p className="flex items-center gap-3 text-[14px] text-white/60">
+              <span className="serif-upright text-[22px] leading-none text-white">0{chapter + 1}</span>
+              <span>/04</span>
+              <span className="h-px w-10 bg-white/25" />
+              <span>{current.key}</span>
+            </p>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.key}
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -22 }}
+                transition={{ duration: 0.42, ease: EDITORIAL_EASE }}
+              >
+                <h2 className="mt-6 text-[clamp(2.3rem,4.4vw,4.2rem)] text-white">
+                  <span className="display-sans block">{current.lead}</span>
+                  <span className="display-serif mt-[0.04em] block text-[1.04em]">{current.accent}</span>
+                </h2>
+                <p className="mt-6 text-[17px] leading-[1.6] text-white/75">{current.body}</p>
+                {chapter === CHAPTERS.length - 1 && (
+                  <DotLink href="/contact" surface="dark" className="mt-8">
+                    Start a conversation
+                  </DotLink>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* progress rail */}
+        <div className="absolute top-1/2 right-6 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 sm:flex lg:right-12">
+          {CHAPTERS.map((c, i) => (
+            <span
+              key={c.key}
+              className={
+                i === chapter
+                  ? "h-3 w-3 rounded-full border border-[#1A9D8D] bg-[#2FBEA0] shadow-[0_0_14px_rgba(47,190,160,0.8)] transition-all"
+                  : "h-2 w-2 rounded-full bg-white/30 transition-all"
+              }
+            />
+          ))}
+        </div>
+        <div className="absolute right-0 bottom-0 left-0 z-10 h-[2px] bg-white/10">
+          <motion.div className="h-full bg-[#2FBEA0]" style={{ width: bar }} />
+        </div>
+      </div>
+    </section>
+  );
+}
