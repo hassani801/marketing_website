@@ -15,8 +15,9 @@ const CARDS = [
     key: s.id,
     title: `${s.title} ${s.italicAccent}`,
     text: s.shortDescription,
-    href: `/services#${s.id}`,
+    href: s.pageHref,
     planned: s.availability === "planned",
+    highlights: s.highlights,
   })),
   ...WHAT_WE_DO_PILLARS.map((p) => ({
     key: p.label,
@@ -24,6 +25,7 @@ const CARDS = [
     text: p.description,
     href: "/about",
     planned: false,
+    highlights: [] as string[],
   })),
 ];
 
@@ -58,7 +60,7 @@ export function ServicesSliderSection() {
     <section id="core-services" data-surface="light" className="bg-white pt-28 pb-24 sm:pt-36 lg:pt-44 lg:pb-32">
       <SectionContainer>
         <Reveal>
-          <DisplayHeading lead="Digital asset management" accent="built for owners." />
+          <DisplayHeading lead="eBay, TikTok Shop and AdSense" accent="services, built for owners." />
         </Reveal>
         <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <Reveal delay={0.08}>
@@ -93,8 +95,15 @@ export function ServicesSliderSection() {
               {card.title}
             </h3>
             <p className="mt-4 text-[15px] leading-[1.6] text-[#5B6678]">{card.text}</p>
+            {card.highlights.length > 0 && (
+              <ul className="mt-4 list-disc space-y-1 pl-5 text-[14px] leading-[1.5] text-[#0E1B32]">
+                {card.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
             <span className="mt-auto flex items-center gap-2 pt-8 text-[15px] font-medium text-[#0E1B32]">
-              {card.planned ? "Planned — register interest" : "Learn more"}
+              {card.planned ? "Coming soon, register interest" : "Learn more"}
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.6} aria-hidden="true" />
             </span>
           </Link>

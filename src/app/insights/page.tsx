@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { INSIGHT_ARTICLES, INSIGHT_CATEGORIES } from "@/data/insights";
 import { InsightsIndexClient } from "@/components/insights/InsightsIndexClient";
 import { DotProgress } from "@/components/pages/PageBlocks";
@@ -6,11 +7,12 @@ import { Reveal, SplitTextReveal } from "@/components/motion/MotionPrimitives";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionContainer } from "@/components/ui/Typography";
 
-export const metadata: Metadata = {
-  title: "Insights",
+export const metadata: Metadata = pageMetadata({
+  title: "eBay, TikTok Shop & AdSense Guides",
   description:
-    "Articles from Crestora Digital on eBay wholesale vs. dropshipping, digital asset management fundamentals, sustainable digital businesses and online business operations.",
-};
+    "Practical guides on eBay account restrictions, negative feedback, wholesale and dropshipping, starting a TikTok Shop and Google AdSense approval.",
+  path: "/insights",
+});
 
 export default function InsightsPage() {
   return (
@@ -19,10 +21,10 @@ export default function InsightsPage() {
         <SectionContainer>
           <h1 className="text-[clamp(2.7rem,6.2vw,5.6rem)] text-[#0E1B32]">
             <span className="display-sans block">
-              <SplitTextReveal text="Insights on digital" immediate delay={0.05} />
+              <SplitTextReveal text="Guides for eBay, TikTok Shop" immediate delay={0.05} />
             </span>
             <span className="display-serif mt-[0.04em] block text-[1.04em]">
-              <SplitTextReveal text="asset operations" immediate delay={0.18} />
+              <SplitTextReveal text="and AdSense owners" immediate delay={0.18} />
               <span className="ml-1 inline-block h-3 w-3 rounded-full border border-[#1A9D8D] bg-[#2FBEA0] align-baseline" aria-hidden="true" />
             </span>
           </h1>

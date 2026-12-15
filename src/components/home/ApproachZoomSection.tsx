@@ -33,10 +33,10 @@ export function ApproachZoomSection() {
           className="absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-[1440px] flex-col gap-3 px-6 pb-14 text-white sm:px-10 sm:pb-16 lg:flex-row lg:items-end lg:gap-6 lg:px-10"
         >
           <span className="serif-upright text-[clamp(4.5rem,11vw,10rem)] leading-[0.85]">
-            2 asset classes,
+            3 core services,
           </span>
           <span className="max-w-[460px] pb-2 text-[17px] leading-snug text-white/90 sm:text-[20px]">
-            one operating standard: eBay stores and Google AdSense publishing, run the same disciplined way.
+            one standard: eBay store management, TikTok Shop management and Google AdSense websites.
           </span>
         </motion.div>
       </div>

@@ -17,22 +17,29 @@ const SCOPES: Array<{
     id: "HOME_EBAY_COMMERCE_VIDEO",
     label: "eBay Store Management",
     tag: "Active service",
-    href: "/services#ebay",
+    href: "/services/ebay-store-management",
     offset: "lg:mt-0",
   },
   {
     id: "HOME_ADSENSE_PUBLISHING_VIDEO",
-    label: "Google AdSense Publishing",
+    label: "Google AdSense Websites",
     tag: "Active service",
-    href: "/services#adsense",
+    href: "/services/google-adsense",
     offset: "lg:mt-14",
   },
   {
-    id: "SERVICES_HERO_VIDEO",
-    label: "Upcoming Digital Assets",
-    tag: "Planned expansion",
-    href: "/services#upcoming",
+    id: "SERVICES_EBAY_VIDEO",
+    label: "TikTok Shop Management",
+    tag: "Active service",
+    href: "/services/tiktok-shop-management",
     offset: "lg:mt-5",
+  },
+  {
+    id: "SERVICES_HERO_VIDEO",
+    label: "Etsy, YouTube & Vinted",
+    tag: "Coming soon",
+    href: "/services/upcoming-assets",
+    offset: "lg:mt-20",
   },
 ];
 
@@ -45,12 +52,12 @@ export function OperationalScopeSection() {
         </Reveal>
         <Reveal delay={0.08}>
           <Lead className="mt-8">
-            Every asset class has its own measure of health: store standing, listing quality,
-            publishing consistency. We agree on what matters for yours before work begins.
+            Every platform has its own measure of health: seller level on eBay, shop score on
+            TikTok Shop, content quality on a publishing website. We agree on what matters for yours before work begins.
           </Lead>
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-3 lg:items-start">
+        <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
           {SCOPES.map((scope, i) => (
             <Reveal key={scope.id} delay={i * 0.08} className={cn(scope.offset)}>
               <Link href={scope.href} className="group block">

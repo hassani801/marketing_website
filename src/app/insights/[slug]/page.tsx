@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getInsightBySlug, INSIGHT_ARTICLES } from "@/data/insights";
+import { SERVICE_PAGES } from "@/data/service-pages";
+import { breadcrumbLd, ORGANIZATION_ID, pageMetadata, SITE_URL } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ArticleTemplate } from "@/components/insights/ArticleTemplate";
 
 interface InsightArticlePageProps {
@@ -25,16 +28,13 @@ export async function generateMetadata({
     };
   }
 
-  return {
+  return pageMetadata({
     title: article.title,
     description: article.excerpt,
-    openGraph: {
-      title: article.title,
-      description: article.excerpt,
-      type: "article",
-      images: [{ url: article.cover, width: 1600, height: 900, alt: article.title }],
-    },
-  };
+    path: `/insights/${article.slug}`,
+    type: "article",
+    image: { url: article.cover, alt: article.title },
+  });
 }
 
 export default async function InsightArticlePage({
@@ -47,11 +47,36 @@ export default async function InsightArticlePage({
     notFound();
   }
 
-  const relatedArticles = INSIGHT_ARTICLES.filter(
-    (item) => item.slug !== article.slug
-  );
+  // Same topic first, then the rest.
+  const others = INSIGHT_ARTICLES.filter((item) => item.slug !== article.slug);
+  const relatedArticles = [
+    ...others.filter((item) => item.category === article.category),
+    ...others.filter((item) => item.category !== article.category),
+  ];
+  const relatedServices = SERVICE_PAGES.filter((page) => page.articles.includes(article.slug));
 
   return (
-    <ArticleTemplate article={article} relatedArticles={relatedArticles} />
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: article.title,
+          description: article.excerpt,
+          image: `${SITE_URL}${article.cover}`,
+          mainEntityOfPage: `${SITE_URL}/insights/${article.slug}`,
+          author: { "@id": ORGANIZATION_ID },
+          publisher: { "@id": ORGANIZATION_ID },
+        }}
+      />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Insights", path: "/insights" },
+          { name: article.title, path: `/insights/${article.slug}` },
+        ])}
+      />
+      <ArticleTemplate article={article} relatedArticles={relatedArticles} relatedServices={relatedServices} />
+    </>
   );
 }

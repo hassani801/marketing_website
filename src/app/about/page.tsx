@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { BRAND, CORE_VALUES } from "@/data/brand";
 import { REPORTING_PRINCIPLES } from "@/data/home";
@@ -15,30 +16,31 @@ import { Reveal } from "@/components/motion/MotionPrimitives";
 import { ArrowLink, ButtonLink, DotLink } from "@/components/ui/Button";
 import { DisplayHeading, Eyebrow, Lead, SectionContainer } from "@/components/ui/Typography";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us: eBay, TikTok Shop & AdSense Team",
   description:
-    "Crestora Digital Pvt Ltd is an independent digital asset management company running eBay stores and Google AdSense publishing assets with dedicated handling and clear reporting.",
-};
+    "Crestora Digital Pvt Ltd is an independent team that manages eBay stores and TikTok Shops and builds Google AdSense websites for owners, with clear reporting.",
+  path: "/about",
+});
 
 const FOCUS_CARDS = [
   {
     image: ABOUT_IMAGES.focusCommerce,
     title: "eBay store operations",
     role: "Active service",
-    body: "Listings, suppliers, orders and account health, handled every day.",
+    body: "Listings, orders, account health and reinstatement support, handled with care.",
   },
   {
     image: ABOUT_IMAGES.focusPublishing,
-    title: "Publishing assets",
-    role: "Active service · Google AdSense",
+    title: "Google AdSense websites",
+    role: "Active service",
     body: "Editorial planning, site upkeep and policy-compliant monetization.",
   },
   {
-    image: ABOUT_IMAGES.focusOwners,
-    title: "Owner alignment",
-    role: "Before any work starts",
-    body: "Goals, scope and expectations agreed in writing first.",
+    image: ABOUT_IMAGES.focusProducts,
+    title: "TikTok Shop operations",
+    role: "Active service",
+    body: "Products, orders, creators and shop health, managed every day.",
   },
   {
     image: ABOUT_IMAGES.focusReporting,
@@ -58,13 +60,13 @@ const ABOUT_FAQ = [
     id: "what",
     question: "What do you manage today?",
     answer:
-      "Two asset classes are active: eBay store management and Google AdSense publishing assets. Further categories are being evaluated and are not offered yet.",
+      "Three services are active: eBay store management with account reinstatement support, Google AdSense websites and TikTok Shop management. Etsy, YouTube automation and Vinted are coming soon.",
   },
   {
     id: "affiliation",
-    question: "Are you affiliated with eBay or Google?",
+    question: "Are you affiliated with eBay, Google or TikTok?",
     answer:
-      "No. eBay and Google are the third-party platforms our services run on. We are not affiliated with, endorsed by or an official partner of eBay Inc. or Google LLC.",
+      "No. These are third-party platforms that our services run on. We are independent and not affiliated with, endorsed by or an official partner of any of them.",
   },
   {
     id: "guarantees",
@@ -75,7 +77,7 @@ const ABOUT_FAQ = [
   {
     id: "contact",
     question: "How do I reach you?",
-    answer: `Call ${BRAND.contact.phoneDisplay}, email ${BRAND.contact.email}, or use the form on the contact page.`,
+    answer: `Call or WhatsApp ${BRAND.contact.phoneDisplay}, email ${BRAND.contact.email}, or use the form on the contact page.`,
   },
 ];
 
@@ -133,7 +135,9 @@ export default function AboutPage() {
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>eBay stores</span>
             <span className="text-white/40">·</span>
-            <span>Google AdSense publishing</span>
+            <span>TikTok Shops</span>
+            <span className="text-white/40">·</span>
+            <span>Google AdSense websites</span>
             <span className="text-white/40">·</span>
             <span>Plain-language reporting</span>
           </span>
@@ -258,10 +262,10 @@ export default function AboutPage() {
           </Reveal>
           <div className="mt-16 grid grid-cols-1 gap-16 md:grid-cols-2">
             <Reveal>
-              <p className="serif-upright text-[clamp(5rem,10vw,8.5rem)] leading-[0.9] text-[#0E1B32]">2</p>
-              <p className="mt-4 text-[15px] text-[#0E1B32]">Active asset classes</p>
+              <p className="serif-upright text-[clamp(5rem,10vw,8.5rem)] leading-[0.9] text-[#0E1B32]">3</p>
+              <p className="mt-4 text-[15px] text-[#0E1B32]">Active services</p>
               <div className="mt-3"><DotProgress total={12} filled={12} /></div>
-              <p className="mt-3 text-[14px] text-[#5B6678]">eBay stores and Google AdSense publishing. Nothing we cannot run properly.</p>
+              <p className="mt-3 text-[14px] text-[#5B6678]">eBay stores, TikTok Shops and Google AdSense websites. Nothing we cannot run properly.</p>
             </Reveal>
             <Reveal delay={0.08}>
               <p className="serif-upright text-[clamp(5rem,10vw,8.5rem)] leading-[0.9] text-[#0E1B32]">0</p>

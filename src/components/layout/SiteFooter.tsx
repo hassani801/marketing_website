@@ -2,11 +2,21 @@
 
 import Link from "next/link";
 import { BRAND, NAV_ITEMS } from "@/data/brand";
-import { SERVICE_CATEGORIES } from "@/data/services";
 import { INSIGHT_ARTICLES } from "@/data/insights";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionContainer } from "@/components/ui/Typography";
 import { useCookieConsent } from "@/components/providers/CookieConsentProvider";
+
+const FOOTER_SERVICES = [
+  { label: "eBay store management", href: "/services/ebay-store-management" },
+  { label: "eBay account reinstatement", href: "/services/ebay-account-reinstatement" },
+  { label: "eBay negative feedback removal", href: "/services/ebay-negative-feedback-removal" },
+  { label: "eBay TDR removal", href: "/services/ebay-tdr-removal" },
+  { label: "Google AdSense websites", href: "/services/google-adsense" },
+  { label: "TikTok Shop management", href: "/services/tiktok-shop-management" },
+  { label: "Etsy, YouTube and Vinted", href: "/services/upcoming-assets" },
+];
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -41,10 +51,10 @@ export function SiteFooter() {
 
         <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 sm:mt-20 lg:grid-cols-[1.2fr_1fr_1.4fr_1.2fr]">
           <Column title="Services">
-            {SERVICE_CATEGORIES.map((s) => (
-              <li key={s.id}>
-                <Link href={`/services#${s.id}`} className="transition-colors hover:text-white">
-                  {s.title} {s.italicAccent}
+            {FOOTER_SERVICES.map((s) => (
+              <li key={s.href}>
+                <Link href={s.href} className="transition-colors hover:text-white">
+                  {s.label}
                 </Link>
               </li>
             ))}
@@ -59,7 +69,7 @@ export function SiteFooter() {
             ))}
           </Column>
           <Column title="Insights">
-            {INSIGHT_ARTICLES.slice(0, 4).map((a) => (
+            {INSIGHT_ARTICLES.slice(-4).map((a) => (
               <li key={a.slug}>
                 <Link href={`/insights/${a.slug}`} className="transition-colors hover:text-white">
                   {a.title}
@@ -83,7 +93,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-[14px] text-white/55 lg:flex-row lg:items-center lg:gap-8">
-          <span className="text-[19px] font-medium tracking-[-0.03em] text-white">{BRAND.name}</span>
+          <BrandLogo surface="dark" className="!h-12" />
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/contact" className="hover:text-white">Contact</Link>
             <button type="button" onClick={openPreferencesModal} className="cursor-pointer hover:text-white">

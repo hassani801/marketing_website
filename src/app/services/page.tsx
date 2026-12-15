@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BRAND } from "@/data/brand";
 import { SERVICE_CATEGORIES } from "@/data/services";
@@ -15,30 +16,35 @@ import { ButtonLink } from "@/components/ui/Button";
 import { DisplayHeading, Lead, SectionContainer } from "@/components/ui/Typography";
 import { cn } from "@/lib/cn";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMetadata({
+  title: "eBay, TikTok Shop & AdSense Services",
   description:
-    "eBay store management and Google AdSense asset management from one dedicated team, with planned expansion into further digital asset classes.",
-};
+    "Compare our services: eBay store management, MC011 and MC999 appeal support, feedback and TDR reviews, TikTok Shop management and Google AdSense websites.",
+  path: "/services",
+});
 
 const SITUATIONS: Array<{ situation: string; fit: string; href: string }> = [
   { situation: "I own an eBay store but have no time to run it daily", fit: "eBay Store Management", href: "#ebay" },
+  { situation: "My eBay account is restricted or suspended (MC011 / MC999)", fit: "eBay Reinstatement Support", href: "/services/ebay-account-reinstatement" },
+  { situation: "Negative feedback is hurting my seller reputation", fit: "eBay Negative Feedback Removal", href: "/services/ebay-negative-feedback-removal" },
+  { situation: "My transaction defect rate is too high", fit: "eBay TDR & Seller Performance", href: "/services/ebay-tdr-removal" },
+  { situation: "I want to open a TikTok Shop or hand over the one I have", fit: "TikTok Shop Management", href: "#tiktok" },
   { situation: "My listings, suppliers and orders lack structure", fit: "eBay Store Management", href: "#ebay" },
-  { situation: "I have a content site and want it run for AdSense", fit: "Google AdSense Asset Management", href: "#adsense" },
-  { situation: "My publishing site needs editorial and technical upkeep", fit: "Google AdSense Asset Management", href: "#adsense" },
-  { situation: "I want clear reports instead of daily involvement", fit: "Both active services", href: "#ebay" },
-  { situation: "I am curious about other digital asset classes", fit: "Upcoming Digital Assets (planned)", href: "#upcoming" },
+  { situation: "I want a new website built to earn with AdSense", fit: "Google AdSense Website Monetization", href: "#adsense" },
+  { situation: "My publishing site needs SEO content and technical upkeep", fit: "Google AdSense Website Monetization", href: "#adsense" },
+  { situation: "I am interested in Etsy, YouTube automation or Vinted", fit: "Upcoming Services (coming soon)", href: "#upcoming" },
 ];
 
 const SERVICE_VIDEO: Record<(typeof SERVICE_CATEGORIES)[number]["id"], VideoId> = {
   ebay: "SERVICES_EBAY_VIDEO",
   adsense: "SERVICES_ADSENSE_VIDEO",
+  tiktok: "HOME_EBAY_COMMERCE_VIDEO",
   upcoming: "SERVICES_UPCOMING_VIDEO",
 };
 
 const START_STEPS = [
   { when: "Today", title: "Send a short inquiry", body: "Tell us which asset you own and what you want from it. Two minutes is enough." },
-  { when: "Next", title: "An honest first assessment", body: "We look at your situation and tell you which service fits, also when the answer is none." },
+  { when: "Next", title: "An honest first assessment", body: "We look at your situation and tell you which service fits, or that none does." },
   { when: "Then", title: "A written scope", body: "Responsibilities, routines and reporting rhythm, agreed before any work begins." },
   { when: "Ongoing", title: "Dedicated handling", body: "We run the daily operations and report in plain language." },
 ];
@@ -49,7 +55,7 @@ export default function ServicesPage() {
       <PageHero
         videoId="SERVICES_HERO_VIDEO"
         label="Services"
-        lead="Digital asset management,"
+        lead="eBay, TikTok Shop and AdSense,"
         accent="one team instead of many."
         actions={
           <ButtonLink href="/contact" variant="primary-dark" size="md" showArrow={false}>
@@ -69,7 +75,7 @@ export default function ServicesPage() {
           </Reveal>
           <Reveal delay={0.06}>
             <Lead className="mt-8">
-              {BRAND.name} runs two active asset classes. Find the situation closest to yours; the
+              {BRAND.name} runs three active services. Find the situation closest to yours; the
               rest we clarify in a first conversation.
             </Lead>
           </Reveal>
@@ -126,8 +132,8 @@ export default function ServicesPage() {
           </Reveal>
           <Reveal delay={0.06}>
             <p className="mt-6 flex items-baseline gap-3">
-              <span className="serif-upright text-[clamp(2.2rem,3.4vw,3rem)] leading-none text-[#0E1B32]">2</span>
-              <span className="text-[14px] text-[#5B6678]">active asset classes, run day to day</span>
+              <span className="serif-upright text-[clamp(2.2rem,3.4vw,3rem)] leading-none text-[#0E1B32]">3</span>
+              <span className="text-[14px] text-[#5B6678]">active services, run day to day</span>
             </p>
           </Reveal>
         </SectionContainer>
@@ -154,7 +160,7 @@ export default function ServicesPage() {
                   </div>
                   <div className="sm:text-right">
                     <p className="serif-upright text-[clamp(2rem,3.4vw,3rem)] leading-none text-[#0E1B32]">
-                      {s.availability === "active" ? `${s.pillars.length} pillars` : "Planned"}
+                      {s.availability === "active" ? `${s.pillars.length} areas` : "Planned"}
                     </p>
                     <p className="mt-1 text-[13px] text-[#5B6678]">
                       {s.availability === "active" ? "Active service" : "Not offered yet"}
@@ -209,6 +215,11 @@ export default function ServicesPage() {
                       >
                         {service.ctaLabel}
                       </ButtonLink>
+                      <p className="mt-5">
+                        <Link href={service.pageHref} className="u-link text-[15px]">
+                          View all {service.title} {service.italicAccent} details
+                        </Link>
+                      </p>
                     </Reveal>
                   </div>
                 </div>

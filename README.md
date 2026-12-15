@@ -37,24 +37,26 @@ npm run start
 
 ---
 
-## Original Logo Drop-In Instructions (Required Asset)
+## Logo
 
-The original Crestora Digital logo artwork was not present in the workspace. In strict compliance with Crestora Digital brand rules, the logo has **not** been redrawn, recolored, or recreated. Instead, `src/components/brand/BrandLogo.tsx` renders an explicitly documented architectural placeholder slot (`data-logo-status="placeholder"`).
+`public/brand/crestora-logo-original.jpg` is the supplied artwork. The transparent PNGs next to it are cut from that file. On the `-on-dark` versions the navy parts are white so they stay readable. To replace them, keep the file names, or change the paths in `src/data/brand.ts`.
 
-To install the official supplied Crestora Digital logo across the header, navigation drawer, and footer:
+## Content
 
-1. Place your official logo files into `public/brand/`:
-   - `public/brand/crestora-logo-on-light.png` (for white/light sections)
-   - `public/brand/crestora-logo-on-dark.png` (for dark navy `#0E1B32` sections)
-   *(SVG files are also supported — update the filenames in `src/data/brand.ts` accordingly.)*
-2. Open `src/data/brand.ts` and change:
-   ```ts
-   logo: {
-     status: "supplied",
-     ...
-   }
-   ```
-3. Rebuild and verify both light and dark header surfaces.
+| What | File |
+| --- | --- |
+| Service pages (text, FAQ, meta title and description) | `src/data/service-pages.ts` |
+| Articles | `src/data/insights.ts` |
+| Contact form topics and follow-up questions | `src/data/contact.ts` |
+| Names and icons on the 3D blocks | `src/data/service-blocks.ts` |
+| Phone, email, company name | `src/data/brand.ts` |
+
+## Environment variables
+
+| Name | Purpose |
+| --- | --- |
+| `CONTACT_WEBHOOK_URL` | Receives every inquiry as a JSON POST. Without it the form does not confirm an inquiry and offers WhatsApp and email instead. |
+| `NEXT_PUBLIC_SITE_URL` | Live domain, used for canonical links, the sitemap and social previews. Defaults to `https://crestoradigital.com`. |
 
 ---
 
@@ -94,7 +96,7 @@ No stock videos or empty black rectangles are used. In development mode, each pl
 | `/services` | Services — Editorial hero (`SERVICES_HERO_VIDEO`), Category A (`#ebay`), Category B (`#adsense`), Category C (`#upcoming` clearly marked as planned future expansion) |
 | `/insights` | Insights — Filterable editorial journal index |
 | `/insights/[slug]` | Dynamic statically generated essay pages for all 4 core articles (`ebay-wholesale-vs-dropshipping`, `digital-asset-management-fundamentals`, `building-sustainable-digital-businesses`, `understanding-online-business-operations`) |
-| `/contact` | Contact — Official Crestora Digital Pvt Ltd contact channels (`+92 313 5331343`, `crestoradigital12@gmail.com`) and validated inquiry form |
+| `/contact` | Contact — Official Crestora Digital Pvt Ltd contact channels (`+92 306 0935544`, `crestoradigital12@gmail.com`) and validated inquiry form |
 | `/api/contact` | POST route handler performing server-side validation, honeypot spam check, and optional webhook forwarding |
 
 ### Optional Environment Variables

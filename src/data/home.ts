@@ -23,7 +23,7 @@ export interface FaqItem {
 }
 
 export const MANIFESTO_TEXT =
-  "Digital assets perform best when patient capital meets disciplined daily capability. We build, structure, and manage online business properties with quiet rigor, transparent reporting, and long-term operational care.";
+  "Digital assets need more than capital. They need consistent execution, sound platform practices, useful content, reliable operations, and reporting owners can act on. Crestora brings those disciplines together across eBay, TikTok Shop and Google AdSense publishing.";
 
 export const WHAT_WE_DO_PILLARS: WhatWeDoPillar[] = [
   {
@@ -31,14 +31,14 @@ export const WHAT_WE_DO_PILLARS: WhatWeDoPillar[] = [
     label: "Build",
     title: "Structured Asset Foundations",
     description:
-      "We establish digital commerce stores and publishing properties on clean technical, catalog, and compliance foundations designed for longevity.",
+      "We set up stores and publishing websites on clean technical, catalog and compliance foundations, so they are easy to run and easy to check.",
   },
   {
     index: "02",
     label: "Manage",
     title: "Dedicated Operational Handling",
     description:
-      "Day-to-day workflows—from listing stewardship and fulfillment coordination to editorial publishing—are executed with consistent discipline.",
+      "Listings, orders, buyer messages, creator coordination and publishing are handled every day to one consistent standard.",
   },
   {
     index: "03",
@@ -58,7 +58,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     summary:
       "We begin with a direct conversation to clarify goals, asset category fit, operational expectations, and realistic timelines.",
     details: [
-      "Clarify whether eBay store management or Google AdSense publishing fits your objectives",
+      "Clarify whether eBay, TikTok Shop or a Google AdSense website fits your goals",
       "Establish transparent governance, communication cadence, and realistic risk awareness",
       "Define responsibilities and operational boundaries before work begins",
     ],
@@ -70,7 +70,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: "Foundation & Asset",
     italicWord: "Architecture",
     summary:
-      "We put compliant structure in place—organizing store frameworks, sourcing criteria, or editorial publishing infrastructure.",
+      "We put compliant structure in place: store frameworks, sourcing criteria, or editorial publishing infrastructure.",
     details: [
       "Set up clean store structure, category logic, or publishing site architecture",
       "Document compliance checklists and quality standards tailored to the platform",
@@ -117,7 +117,7 @@ export const REPORTING_PRINCIPLES = [
   {
     label: "Plain-Language Reporting",
     description:
-      "Periodic operational updates written for clarity—covering what was executed, current asset health, and upcoming priorities.",
+      "Regular updates that cover what was done, how the asset is doing and what comes next.",
   },
   {
     label: "Compliance-First Discipline",
@@ -127,7 +127,7 @@ export const REPORTING_PRINCIPLES = [
   {
     label: "Realistic Commercial Framing",
     description:
-      "No inflated forecasts or guaranteed profit claims—only disciplined management oriented toward sustainable digital business growth.",
+      "No inflated forecasts and no guaranteed profit. We manage for steady, sustainable growth.",
   },
 ];
 
@@ -135,36 +135,78 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "what-crestora-does",
     category: "General",
-    question: "What types of digital assets does Crestora Digital currently manage?",
+    question: "What services does Crestora Digital offer?",
     answer:
-      "Crestora Digital currently focuses on two active digital asset categories: eBay store management and Google AdSense digital publishing assets. Additional digital asset categories are under evaluation for future expansion and are not currently offered as active services.",
+      "Three services are active. We manage eBay stores, including account reinstatement support, feedback removal requests and defect rate reviews. We build and manage websites for Google AdSense. And we run TikTok Shops, from setup to daily operations. Etsy, YouTube automation and Vinted are coming soon.",
+  },
+  {
+    id: "ebay-suspended",
+    category: "Services",
+    question: "Can you help if my eBay account is suspended (MC011 or MC999)?",
+    answer:
+      "Yes, we can review the notice, your account history, invoices and tracking records, identify what needs to be addressed and help prepare a clear, evidence-based appeal. eBay alone decides whether an account is reinstated, so no outcome or timeline can be guaranteed.",
+  },
+  {
+    id: "ebay-feedback-tdr",
+    category: "Services",
+    question: "Can negative eBay feedback or defects be removed?",
+    answer:
+      "Sometimes. eBay removes feedback and defects that meet the conditions in its own policies. We check each case, submit a request where the facts support it, and work on the cause where they do not. eBay makes the final decision.",
+  },
+  {
+    id: "adsense-website",
+    category: "Services",
+    question: "Do I need a website before I use your Google AdSense service?",
+    answer:
+      "No. We can start with niche and keyword research, plan the domain, build the website, publish original content and add the essential pages. Then we prepare the AdSense application. If you already have a site, we start with a review of it.",
+  },
+  {
+    id: "adsense-guarantee",
+    category: "Services",
+    question: "Can you guarantee Google AdSense approval or a specific income?",
+    answer:
+      "No. Google reviews every site independently. We build to its published quality and policy requirements and fix what a review points out. Advertising income depends on traffic, audience, topic and advertiser demand, so we do not promise figures.",
+  },
+  {
+    id: "tiktok-shop",
+    category: "Services",
+    question: "What does TikTok Shop management include?",
+    answer:
+      "Shop setup, product research and sourcing, listings, pricing, stock, orders, shipping, returns and customer support, plus affiliate and creator coordination. TikTok Shop is not available in every country, so we check your market first.",
+  },
+  {
+    id: "upcoming-launch",
+    category: "Services",
+    question: "When will Etsy, YouTube automation and Vinted open?",
+    answer:
+      "These services are planned and not open for clients yet, and we have not announced dates. Register your interest on the upcoming services page and we will contact you when one opens.",
   },
   {
     id: "guarantees",
     category: "General",
-    question: "Does Crestora Digital guarantee specific revenue or profit figures?",
+    question: "Does Crestora Digital guarantee revenue or profit?",
     answer:
-      "No. Digital commerce and online publishing involve real market, demand, and platform variables. We never guarantee specific sales, traffic, or profit numbers. Instead, we commit to dedicated handling, policy-compliant operations, and clear reporting.",
+      "No. Online selling and publishing depend on demand, competition and platform rules. We commit to dedicated handling, policy-aware operations and honest reporting, not to fixed sales, traffic or profit numbers.",
   },
   {
     id: "platform-affiliation",
-    category: "Services",
-    question: "Is Crestora Digital affiliated with eBay or Google?",
+    category: "General",
+    question: "Is Crestora Digital affiliated with eBay, Google or TikTok?",
     answer:
-      "No. Crestora Digital Pvt Ltd is an independent digital asset management company. References to eBay and Google describe the third-party platforms on which we provide operational management and publishing services, without implying endorsement or official partnership.",
+      "No. Crestora Digital Pvt Ltd is an independent company. We provide management services for accounts and websites on these platforms and are not endorsed by, or an official partner of, any of them.",
   },
   {
     id: "reporting-cadence",
     category: "Operations",
-    question: "How do clients stay informed without managing daily operations?",
+    question: "How do I stay informed without managing daily operations?",
     answer:
-      "We pair dedicated day-to-day handling with structured, clear reporting. Clients receive periodic updates covering operational actions taken, account or site health observations, and upcoming priorities—saving time while preserving visibility.",
+      "You receive regular reports in plain language: what was done, how the store or website is doing, and what comes next. How often you hear from us is agreed in the written scope.",
   },
   {
     id: "getting-started",
     category: "Operations",
-    question: "How can I start a conversation with Crestora Digital?",
+    question: "How do I get started?",
     answer:
-      "Use the inquiry form on our Contact page, call us directly at +92 313 5331343, or email crestoradigital12@gmail.com to outline which service area you would like to discuss.",
+      "Send the inquiry form, message us on WhatsApp at +92 306 0935544 or email crestoradigital12@gmail.com. We look at your situation, tell you which service fits and agree the scope in writing before any work begins.",
   },
 ];

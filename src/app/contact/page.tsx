@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { BRAND } from "@/data/brand";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -10,11 +11,12 @@ import {
 import { SectionContainer } from "@/components/ui/Typography";
 import { ButtonLink } from "@/components/ui/Button";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact: Free First Conversation",
   description:
-    "Contact Crestora Digital Pvt Ltd directly by phone, email, or inquiry form to discuss eBay store management, Google AdSense asset management, or upcoming digital assets.",
-};
+    "Ask Crestora Digital about eBay store management, MC011 or MC999 appeals, TikTok Shop management or a Google AdSense website. By form, WhatsApp or email.",
+  path: "/contact",
+});
 
 interface ContactPageProps {
   searchParams: Promise<{ subject?: string }>;
@@ -40,21 +42,21 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 </span>
               </h1>
               <p className="mt-8 max-w-[600px] text-[17px] leading-[1.6] text-[#5B6678] sm:text-[19px]">
-                Tell us briefly what you have in mind (eBay store management, Google AdSense
-                publishing, or a planned category) and {BRAND.legalName} will reply personally.
+                  An eBay store, a restricted account, a TikTok Shop or a website for Google AdSense:
+                  describe where you stand, and we tell you what we would do next.
               </p>
 
               <p className="mt-10 text-[16px] font-medium text-[#0E1B32]">Prefer to talk directly?</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <ButtonLink href={BRAND.contact.phoneHref} external variant="secondary-light" showArrow={false}>
-                  {BRAND.contact.phoneDisplay}
+                <ButtonLink href={BRAND.contact.whatsappHref} external variant="secondary-light" showArrow={false}>
+                  WhatsApp {BRAND.contact.phoneDisplay}
                 </ButtonLink>
                 <ButtonLink href={BRAND.contact.emailHref} external variant="secondary-light" showArrow={false}>
                   {BRAND.contact.email}
                 </ButtonLink>
               </div>
               <p className="mt-4 text-[14px] text-[#5B6678]">
-                Straightforward scope discussion. No exaggerated revenue promises.
+                The first conversation is free. No sales pressure and no income promises.
               </p>
               <div className="relative mt-10 hidden aspect-[4/5] max-w-[360px] overflow-hidden rounded-[2px] lg:block">
                 <Image

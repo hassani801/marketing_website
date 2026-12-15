@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import type { InsightArticle } from "@/data/insights";
+import type { ServicePageContent } from "@/data/service-pages";
 import { ArticleToc } from "@/components/insights/ArticleToc";
 import { ButtonLink } from "@/components/ui/Button";
 import { DisplayHeading, SectionContainer } from "@/components/ui/Typography";
@@ -10,6 +11,7 @@ import { DisplayHeading, SectionContainer } from "@/components/ui/Typography";
 interface ArticleTemplateProps {
   article: InsightArticle;
   relatedArticles: InsightArticle[];
+  relatedServices: ServicePageContent[];
 }
 
 function InlineCta() {
@@ -47,7 +49,7 @@ function InlineCta() {
   );
 }
 
-export function ArticleTemplate({ article, relatedArticles }: ArticleTemplateProps) {
+export function ArticleTemplate({ article, relatedArticles, relatedServices }: ArticleTemplateProps) {
   return (
     <div className="bg-[#F2F4F7]">
       <article data-surface="light" className="pt-28 pb-24 text-[#0E1B32] sm:pt-36">
@@ -102,7 +104,7 @@ export function ArticleTemplate({ article, relatedArticles }: ArticleTemplatePro
             </div>
 
             <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[2px] bg-white">
-              <Image src={article.cover} alt="" fill priority sizes="(min-width: 1024px) 840px, 100vw" className="object-cover" />
+              <Image src={article.cover} alt="" fill preload sizes="(min-width: 1024px) 840px, 100vw" className="object-cover" />
             </div>
           </header>
 
@@ -153,6 +155,21 @@ export function ArticleTemplate({ article, relatedArticles }: ArticleTemplatePro
                   {i === 1 && <InlineCta />}
                 </Fragment>
               ))}
+
+              {relatedServices.length > 0 && (
+                <div className="mb-10 rounded-[2px] bg-white p-6 sm:p-7">
+                  <p className="text-[13px] text-[#5B6678]">We can do this for you</p>
+                  <ul className="mt-3 space-y-2">
+                    {relatedServices.map((s) => (
+                      <li key={s.slug}>
+                        <Link href={`/services/${s.slug}`} className="u-link text-[18px] font-medium">
+                          {s.navLabel}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <p className="border-t border-[#0E1B32]/10 pt-6 text-[13px] leading-[1.6] text-[#5B6678]">
                 {article.closingNote}

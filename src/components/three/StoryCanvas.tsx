@@ -2,17 +2,19 @@
 
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer, Sparkles } from "@react-three/drei";
-import { RoundedBoxGeometry } from "three-stdlib";
+import { Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 import type { MotionValue } from "framer-motion";
+import { LogoMark3D, StudioLights, useBlockGeometry, useBlockMaterial } from "@/components/three/brand3d";
+import { BLOCK_COLUMNS, SERVICE_BLOCKS } from "@/data/service-blocks";
 
-const N = 60;
+const N = SERVICE_BLOCKS.length;
 const X_AXIS = new THREE.Vector3(1, 0, 0);
-const BAR_HEIGHTS = [4, 5, 6, 7, 8, 10]; // 40 cubes form the rising chart
-const STEP = 0.34;
-const COL = 0.5;
-const BASE = -1.75;
+const STEP = 0.5;
+const COL = 0.66;
+const BASE = -1.8;
+const FOV = 38;
+const CAM_Z = 7.2;
 
 type State = { pos: THREE.Vector3; rot: THREE.Euler; scale: number };
 
@@ -21,68 +23,109 @@ function smooth(t: number) {
   return c * c * (3 - 2 * c);
 }
 
-/** Target layout of every cube for each of the four chapters. */
-function buildStates(): State[][] {
-  const rand = (seed: number) => {
-    const x = Math.sin(seed * 999.13) * 43758.5453;
-    return x - Math.floor(x);
-  };
+function rand(seed: number) {
+  const x = Math.sin(seed * 999.13) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+interface Stage {
+  x: number;
+  y: number;
+  zoom: number;
+  aspect: number;
+  narrow: boolean;
+}
+
+/**
+ * Chapter 1 scatter, chosen in screen space so the labels never sit behind the
+ * chapter text, the site logo or the 3D mark.
+ */
+function scatter(stage: Stage): THREE.Vector3[] {
+  const tan = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+  const dist = CAM_Z * stage.zoom;
+  const half = dist * tan;
+  const logoU = stage.x / (half * stage.aspect);
+  const logoV = stage.y / half;
+  const placed: Array<[number, number]> = [];
+  let seed = 1;
+  return Array.from({ length: N }, () => {
+    let best: [number, number] = [1.3, 0];
+    let bestD = -1;
+    for (let n = 0; n < 40; n++) {
+      const u = rand(seed++) * 2.5 - 1.25;
+      const v = rand(seed++) * 2.2 - 1.1;
+      const onText = stage.narrow ? v < 0.02 : u < 0.02 && Math.abs(v) < 0.56;
+      const onHeader = v > 0.72 && u < (stage.narrow ? 1.1 : -0.55);
+      const onLogo = Math.hypot((u - logoU) * stage.aspect, v - logoV) < (stage.narrow ? 0.42 : 0.66);
+      if (onText || onHeader || onLogo) continue;
+      const d = Math.min(9, ...placed.map(([pu, pv]) => Math.hypot((u - pu) * stage.aspect, v - pv)));
+      if (d > bestD) {
+        bestD = d;
+        best = [u, v];
+      }
+    }
+    placed.push(best);
+    const z = -4.5 + rand(seed++) * 5;
+    const h = (dist - z) * tan;
+    return new THREE.Vector3(best[0] * h * stage.aspect - stage.x, best[1] * h - stage.y, z);
+  });
+}
+
+/** Target layout of every block for each of the four chapters. */
+function buildStates(stage: Stage): State[][] {
+  const loose = scatter(stage);
   const chart: Array<[number, number]> = [];
-  BAR_HEIGHTS.forEach((h, col) => {
+  BLOCK_COLUMNS.forEach((h, col) => {
     for (let row = 0; row < h; row++) chart.push([col, row]);
   });
 
-  return Array.from({ length: N }, (_, i) => {
-    // 0 · Capital: scattered far away, small — potential, not yet structured.
-    const th = rand(i + 1) * Math.PI * 2;
-    const ph = Math.acos(2 * rand(i + 7) - 1);
-    const r = 6.5 + rand(i + 3) * 4;
+  return SERVICE_BLOCKS.map((_, i) => {
+    // 0 · Capital: loose services drifting around the brand.
     const s0: State = {
-      pos: new THREE.Vector3(r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) * 0.6, r * Math.sin(ph) * Math.sin(th) - 2),
-      rot: new THREE.Euler(rand(i + 4) * 6, rand(i + 5) * 6, 0),
-      scale: 0.28,
+      pos: loose[i],
+      rot: new THREE.Euler((rand(i + 4) - 0.5) * 0.7, (rand(i + 5) - 0.5) * 1, (rand(i + 6) - 0.5) * 0.4),
+      scale: 0.5,
     };
-    // 1 · Capability: an ordered lattice ring around the asset.
+    // 1 · Capability: an ordered lattice ring around the brand.
     const a = (i / N) * Math.PI * 2;
     const layer = i % 3;
-    const ringR = 2.35 + layer * 0.42;
+    const ringR = 1.8 + layer * 0.36;
     const s1: State = {
-      pos: new THREE.Vector3(Math.cos(a) * ringR, (layer - 1) * 0.42, Math.sin(a) * ringR),
+      pos: new THREE.Vector3(Math.cos(a) * ringR, (layer - 1) * 0.62, Math.sin(a) * ringR),
       rot: new THREE.Euler(0, -a, 0),
-      scale: 0.34,
+      scale: 0.46,
     };
-    // 2 · Operations: parcels on two tilted orbits (animated over time in the frame loop).
+    // 2 · Operations: two tilted orbits (animated over time in the frame loop).
     const s2: State = {
-      pos: new THREE.Vector3(i % 2 ? 2.9 : 2.2, i % 2 ? 0.35 : -0.35, a),
-      rot: new THREE.Euler(0.4, a, 0.2),
-      scale: 0.3,
+      pos: new THREE.Vector3(i % 2 ? 2.35 : 1.8, i % 2 ? 0.35 : -0.35, a),
+      rot: new THREE.Euler(0.15, 0.4, 0.06),
+      scale: 0.44,
     };
-    // 3 · Reporting: a rising bar chart; leftovers fold away under the base.
+    // 3 · Reporting: platform columns; shared operations fold away under the base.
     const cell = chart[i];
     const s3: State = cell
       ? {
           pos: new THREE.Vector3((cell[0] - 2.5) * COL, BASE + cell[1] * STEP, 0),
           rot: new THREE.Euler(0, 0, 0),
-          scale: 0.31,
+          scale: 0.47,
         }
-      : { pos: new THREE.Vector3((i % 6 - 2.5) * COL, BASE - 0.5, 0), rot: new THREE.Euler(0, 0, 0), scale: 0 };
+      : { pos: new THREE.Vector3(((i % 6) - 2.5) * COL, BASE - 0.5, 0), rot: new THREE.Euler(0, 0, 0), scale: 0 };
     return [s0, s1, s2, s3];
   });
 }
 
-const SPHERE_STATES = [
-  { pos: new THREE.Vector3(0, 0, 0), scale: 1.15 },
+const LOGO_STATES = [
+  { pos: new THREE.Vector3(0, 0, 0), scale: 1.2 },
+  { pos: new THREE.Vector3(0, 0, 0), scale: 1 },
   { pos: new THREE.Vector3(0, 0, 0), scale: 0.95 },
-  { pos: new THREE.Vector3(0, 0, 0), scale: 0.85 },
-  { pos: new THREE.Vector3((5 - 2.5) * COL, BASE + 10 * STEP + 0.12, 0), scale: 0.26 },
+  { pos: new THREE.Vector3(-1.5 * COL, 1.3, 0), scale: 0.72 },
 ];
 const CAMERA_STATES = [
-  new THREE.Vector3(0, 0.2, 7.2),
+  new THREE.Vector3(0, 0.2, CAM_Z),
   new THREE.Vector3(0, 2.2, 7.6),
   new THREE.Vector3(1.2, 1.2, 7.2),
   new THREE.Vector3(0.4, 0.5, 8.2),
 ];
-
 
 // Scratch objects reused every frame (module scope: no per-frame allocation).
 const dummy = new THREE.Object3D();
@@ -107,31 +150,27 @@ function resolve(s: State, k: number, t: number, out: THREE.Vector3) {
 
 function Scene({ progress }: { progress: MotionValue<number> }) {
   const mesh = useRef<THREE.InstancedMesh>(null);
-  const sphere = useRef<THREE.Mesh>(null);
+  const logo = useRef<THREE.Group>(null);
   const group = useRef<THREE.Group>(null);
-  const states = useMemo(() => buildStates(), []);
-  const geometry = useMemo(() => new RoundedBoxGeometry(1, 1, 1, 3, 0.14), []);
-  const colors = useMemo(() => {
-    const palette = ["#F2F4F7", "#1B3052", "#F2F4F7", "#2FBEA0", "#26406b"];
-    const arr = new Float32Array(N * 3);
-    const c = new THREE.Color();
-    for (let i = 0; i < N; i++) {
-      c.set(palette[i % palette.length]);
-      arr.set([c.r, c.g, c.b], i * 3);
-    }
-    return arr;
-  }, []);
+  const geometry = useBlockGeometry();
+  const material = useBlockMaterial();
 
-  const { camera, pointer, viewport } = useThree();
-  const stageX = viewport.aspect > 1.2 ? Math.min(2.4, viewport.aspect * 1.05) : 0;
-  // portrait screens: pull back and lift the object above the chapter text
-  const narrow = viewport.aspect < 0.9;
-  const zoom = narrow ? 1.7 : 1;
-  const stageY = narrow ? 1.6 : 0;
+  const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
+  const stage = useMemo<Stage>(() => {
+    // portrait screens: pull back and lift the object above the chapter text
+    const narrow = aspect < 0.9;
+    return {
+      aspect,
+      narrow,
+      zoom: narrow ? 1.7 : 1,
+      x: aspect > 1.2 ? Math.min(2.4, aspect * 1.05) : 0,
+      y: narrow ? 1.9 : 0,
+    };
+  }, [aspect]);
+  const states = useMemo(() => buildStates(stage), [stage]);
 
-
-  useFrame((stateR, delta) => {
-    const t = stateR.clock.elapsedTime;
+  useFrame(({ clock, camera, pointer }, delta) => {
+    const t = clock.elapsedTime;
     const p = Math.min(0.9999, Math.max(0, progress.get())) * 3;
     const k = Math.floor(p);
     const local = smooth((p - k - 0.18) / 0.64); // hold each chapter, then move
@@ -151,7 +190,11 @@ function Scene({ progress }: { progress: MotionValue<number> }) {
         qB.setFromEuler(b.rot);
         dummy.position.copy(tmpPos);
         dummy.quaternion.slerpQuaternions(qA, qB, local);
-        if (k === 0 && local < 0.5) dummy.rotation.x += t * 0.2;
+        if (k === 0) {
+          // sway instead of tumbling, so the service names stay readable
+          dummy.rotation.y += Math.sin(t * 0.5 + i * 1.7) * 0.22 * (1 - local);
+          dummy.rotation.x += Math.cos(t * 0.4 + i) * 0.12 * (1 - local);
+        }
         dummy.scale.setScalar(THREE.MathUtils.lerp(a.scale, b.scale, local));
         dummy.updateMatrix();
         m.setMatrixAt(i, dummy.matrix);
@@ -159,28 +202,30 @@ function Scene({ progress }: { progress: MotionValue<number> }) {
       m.instanceMatrix.needsUpdate = true;
     }
 
-    const sp = sphere.current;
-    if (sp) {
-      const sa = SPHERE_STATES[k];
-      const sb = SPHERE_STATES[next];
-      sp.position.lerpVectors(sa.pos, sb.pos, local);
-      sp.position.y += Math.sin(t * 1.1) * 0.06;
-      sp.scale.setScalar(THREE.MathUtils.lerp(sa.scale, sb.scale, local));
-      sp.rotation.y += delta * 0.4;
+    const mark = logo.current;
+    if (mark) {
+      const sa = LOGO_STATES[k];
+      const sb = LOGO_STATES[next];
+      mark.position.lerpVectors(sa.pos, sb.pos, local);
+      mark.position.y += Math.sin(t * 1.1) * 0.06;
+      mark.scale.setScalar(THREE.MathUtils.lerp(sa.scale, sb.scale, local));
+      // one full turn per chapter change, otherwise a slow sway facing the reader
+      mark.rotation.y = (k + local) * Math.PI * 2 + Math.sin(t * 0.6) * 0.42 - 0.12;
+      mark.rotation.x = Math.sin(t * 0.45) * 0.08;
     }
 
     const g = group.current;
     if (g) {
-      if (k >= 2 && local > 0.2 && next === 3) {
-        // settle facing the camera so the chart reads clearly
+      if ((k >= 2 && local > 0.2) || (k === 0 && local < 0.5)) {
+        // settle facing the camera so the scatter and the columns read clearly
         const home = Math.round(g.rotation.y / (Math.PI * 2)) * Math.PI * 2;
         g.rotation.y = THREE.MathUtils.damp(g.rotation.y, home, 3, delta);
       } else if (k < 3) {
-        g.rotation.y += delta * (k === 0 ? 0.04 : 0.12); // the lattice slowly turns
+        g.rotation.y += delta * 0.12; // the lattice slowly turns
       }
     }
 
-    camTarget.lerpVectors(CAMERA_STATES[k], CAMERA_STATES[next], local).multiplyScalar(zoom);
+    camTarget.lerpVectors(CAMERA_STATES[k], CAMERA_STATES[next], local).multiplyScalar(stage.zoom);
     camTarget.x += pointer.x * 0.5;
     camTarget.y += pointer.y * 0.35;
     camera.position.lerp(camTarget, 1 - Math.pow(0.001, delta));
@@ -188,26 +233,11 @@ function Scene({ progress }: { progress: MotionValue<number> }) {
   });
 
   return (
-    <group position={[stageX, stageY, 0]}>
+    <group position={[stage.x, stage.y, 0]} scale={stage.narrow ? 0.86 : 1}>
       <group ref={group}>
-        <instancedMesh ref={mesh} args={[geometry, undefined, N]} castShadow>
-          <instancedBufferAttribute attach="instanceColor" args={[colors, 3]} />
-          <meshPhysicalMaterial roughness={0.22} metalness={0.15} clearcoat={1} clearcoatRoughness={0.12} />
-        </instancedMesh>
+        <instancedMesh ref={mesh} args={[geometry, material, N]} frustumCulled={false} />
       </group>
-      <mesh ref={sphere}>
-        <sphereGeometry args={[1, 64, 64]} />
-        <meshPhysicalMaterial
-          color="#2FBEA0"
-          roughness={0.08}
-          metalness={0.2}
-          clearcoat={1}
-          clearcoatRoughness={0.05}
-          iridescence={0.35}
-          emissive="#0b4c46"
-          emissiveIntensity={0.35}
-        />
-      </mesh>
+      <LogoMark3D ref={logo} />
     </group>
   );
 }
@@ -223,22 +253,13 @@ export default function StoryCanvas({
     <Canvas
       frameloop={active ? "always" : "never"}
       dpr={[1, typeof window !== "undefined" && window.innerWidth < 768 ? 1.5 : 1.75]}
-      camera={{ position: [0, 0.2, 7.2], fov: 38 }}
+      camera={{ position: [0, 0.2, CAM_Z], fov: FOV }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       aria-hidden="true"
     >
-      <ambientLight intensity={0.35} />
-      <directionalLight position={[4, 6, 5]} intensity={1.6} color="#ffffff" />
-      <pointLight position={[-5, -2, 3]} intensity={18} color="#2FBEA0" />
+      <StudioLights />
       <Scene progress={progress} />
       <Sparkles count={typeof window !== "undefined" && window.innerWidth < 768 ? 35 : 70} scale={[12, 7, 6]} size={2.2} speed={0.25} opacity={0.5} color="#2FBEA0" />
-      {/* Studio reflections built from light panels: no HDR download needed. */}
-      <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={2.4} position={[0, 4, -6]} scale={[12, 3, 1]} color="#ffffff" />
-        <Lightformer form="rect" intensity={1.2} position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[6, 4, 1]} color="#bfe9df" />
-        <Lightformer form="ring" intensity={1.6} position={[5, 2, 3]} rotation-y={-Math.PI / 2} scale={3} color="#2FBEA0" />
-        <Lightformer form="rect" intensity={0.6} position={[0, -5, 0]} rotation-x={-Math.PI / 2} scale={[10, 10, 1]} color="#1B3052" />
-      </Environment>
     </Canvas>
   );
 }
