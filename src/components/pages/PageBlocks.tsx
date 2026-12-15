@@ -4,7 +4,6 @@ import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  AnimatePresence,
   motion,
   useScroll,
   useTransform,
@@ -223,13 +222,11 @@ export function CardAccordion({
                 )}
               />
             </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
                 <motion.div
                   id={`acc-${item.id}`}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
+                  initial={false}
+                  animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                  aria-hidden={!isOpen}
                   transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
                   className="overflow-hidden"
                 >
@@ -237,8 +234,6 @@ export function CardAccordion({
                     {item.answer}
                   </div>
                 </motion.div>
-              )}
-            </AnimatePresence>
           </div>
         );
       })}

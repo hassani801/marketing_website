@@ -18,32 +18,28 @@ export const BRAND = {
   name: "Crestora Digital",
   tagline: "Connecting Capital with Capability.",
   shortDescription:
-    "Crestora Digital builds and manages digital assets with dedicated handling, transparent reporting, and a focus on sustainable business growth.",
+    "Crestora Digital manages eBay stores and TikTok Shops, supports seller account appeals and builds Google AdSense websites, with daily operations and clear reporting.",
   contact: {
-    phoneDisplay: "+92 313 5331343",
-    phoneHref: "tel:+923135331343",
+    phoneDisplay: "+92 306 0935544",
+    phoneHref: "tel:+923060935544",
     email: "crestoradigital12@gmail.com",
+    whatsappHref: "https://wa.me/923060935544",
     emailHref: "mailto:crestoradigital12@gmail.com",
   },
   footer: {
     headlineLead: "Grow with Confidence.",
     headlineAccent: "Let's Build Sustainable Digital Businesses Together.",
     disclaimer:
-      "eBay and Google are trademarks of their respective owners. Crestora Digital operates independently and is not affiliated with, endorsed by, or an official partner of eBay Inc. or Google LLC.",
+      "eBay, Google, Etsy, TikTok, Vinted, and YouTube are trademarks of their respective owners. Crestora Digital Pvt Ltd operates independently and is not affiliated with, endorsed by, or an official partner of these platforms.",
   },
   logo: {
-    /**
-     * IMPORTANT LOGO RULE:
-     * Keep status as "placeholder" until the official supplied Crestora Digital
-     * logo files are placed in /public/brand/crestora-logo-on-light.png and
-     * /public/brand/crestora-logo-on-dark.png. Once supplied, change status to "supplied".
-     */
-    status: "placeholder" as "placeholder" | "supplied",
+    // Cut from the supplied artwork (crestora-logo-original.jpg), laid out side
+    // by side for the header. On dark surfaces the navy parts are white.
     lightSrc: "/brand/crestora-logo-on-light.png",
     darkSrc: "/brand/crestora-logo-on-dark.png",
-    width: 176,
-    height: 36,
-    alt: "Crestora Digital logo",
+    width: 638,
+    height: 200,
+    alt: "Crestora Digital",
   },
   colors: {
     primaryNavy: "#1B3052",
@@ -58,31 +54,31 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: "Home",
     href: "/",
-    eyebrow: "01 — Overview",
+    eyebrow: "01 · Overview",
     summary: "Digital asset management built around operational discipline.",
   },
   {
     label: "About",
     href: "/about",
-    eyebrow: "02 — Company",
+    eyebrow: "02 · Company",
     summary: "Our mission, core values, and dedicated stewardship model.",
   },
   {
     label: "Services",
     href: "/services",
-    eyebrow: "03 — Capabilities",
-    summary: "eBay store management, Google AdSense, and planned categories.",
+    eyebrow: "03 · Capabilities",
+    summary: "eBay, TikTok Shop, Google AdSense, and upcoming services.",
   },
   {
     label: "Insights",
     href: "/insights",
-    eyebrow: "04 — Editorial",
+    eyebrow: "04 · Editorial",
     summary: "Practical perspectives on digital commerce and asset operations.",
   },
   {
     label: "Contact",
     href: "/contact",
-    eyebrow: "05 — Inquiries",
+    eyebrow: "05 · Inquiries",
     summary: "Direct conversation with Crestora Digital Pvt Ltd.",
   },
 ];

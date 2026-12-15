@@ -12,7 +12,7 @@ export function InsightsPreviewSection() {
       <SectionContainer>
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <Reveal>
-            <DisplayHeading lead="Operational thinking," accent="written clearly." />
+            <DisplayHeading lead="Guides for sellers" accent="and website owners." />
           </Reveal>
           <ArrowLink href="/insights" className="text-[18px]">
             All articles
@@ -20,7 +20,7 @@ export function InsightsPreviewSection() {
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
-          {INSIGHT_ARTICLES.map((article, idx) => (
+          {INSIGHT_ARTICLES.slice(-4).map((article, idx) => (
             <Reveal key={article.slug} delay={idx * 0.06}>
               <Link href={`/insights/${article.slug}`} className="group block">
                 <div data-tilt data-cursor-label="Read" className="relative aspect-[16/10] overflow-hidden rounded-[2px] bg-[#F2F4F7]">

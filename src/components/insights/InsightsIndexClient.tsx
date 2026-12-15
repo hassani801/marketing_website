@@ -10,6 +10,7 @@ import {
   type InsightArticle,
   type InsightCategory,
 } from "@/data/insights";
+import { contactHref } from "@/data/contact";
 import { cn } from "@/lib/cn";
 
 function Dot({ active }: { active?: boolean }) {
@@ -55,7 +56,7 @@ function ArticleCard({ article }: { article: InsightArticle }) {
 }
 
 function TopicsCta() {
-  const topics = ["eBay Store Management", "Google AdSense Asset Management", "Upcoming Digital Assets"];
+  const topics = ["eBay Store Management", "TikTok Shop Management", "Google AdSense Website"];
   return (
     <div className="col-span-full flex flex-col gap-6 rounded-[2px] bg-white p-7 sm:flex-row sm:items-center sm:gap-10 sm:p-9">
       <div aria-hidden="true" className="relative hidden h-24 w-20 shrink-0 sm:block">
@@ -79,7 +80,7 @@ function TopicsCta() {
           {topics.map((t) => (
             <Link
               key={t}
-              href={`/contact?subject=${encodeURIComponent(t)}`}
+              href={contactHref(t)}
               className="rounded-[2px] border border-[#0E1B32] px-4 py-2 text-[14px] text-[#0E1B32] transition-colors hover:bg-[#0E1B32] hover:text-white"
             >
               {t}
@@ -123,7 +124,7 @@ export function InsightsIndexClient() {
               src={featured.cover}
               alt=""
               fill
-              priority
+              preload
               sizes="(min-width: 1024px) 55vw, 100vw"
               className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
             />

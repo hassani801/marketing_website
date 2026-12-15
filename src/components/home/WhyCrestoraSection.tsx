@@ -9,7 +9,7 @@ export function WhyCrestoraSection() {
       <SectionContainer>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal>
-            <DisplayHeading lead="Why owners" accent="work with us." />
+            <DisplayHeading lead="Why choose" accent="Crestora Digital?" />
             <Lead className="mt-8">
               Five principles shape every asset we handle, from the first conversation to the
               monthly review.

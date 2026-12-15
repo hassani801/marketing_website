@@ -1,12 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { BRAND, NAV_ITEMS } from "@/data/brand";
 import { BrandLogo } from "@/components/brand/BrandLogo";
-import { EDITORIAL_EASE } from "@/components/motion/MotionPrimitives";
+import { EDITORIAL_EASE, useHydratedReducedMotion } from "@/components/motion/MotionPrimitives";
+import { SERVICE_CATEGORIES } from "@/data/services";
+import { BLOCK_GROUP_HREF } from "@/data/service-blocks";
 import { useIntroPhase } from "@/components/intro/IntroLoader";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { trapFocusKeyDown } from "@/lib/focus-trap";
@@ -16,68 +19,15 @@ function isDarkHeroRoute(pathname: string): boolean {
   return pathname === "/" || pathname === "/about" || pathname === "/services";
 }
 
-/** Abstract mini-page previews shown above each menu entry. */
-function MenuPreview({ index }: { index: number }) {
-  const bar = "block rounded-[1px] bg-[#0E1B32]";
-  const layouts = [
-    // Home: image + text lines
-    <div key="0" className="flex h-full gap-2">
-      <div className="w-[45%] rounded-[2px] bg-gradient-to-br from-[#1B3052] via-[#2B4A6F] to-[#2FBEA0]/70" />
-      <div className="flex flex-1 flex-col justify-center gap-1.5">
-        <span className={cn(bar, "h-1.5 w-[85%]")} />
-        <span className={cn(bar, "h-1.5 w-[70%]")} />
-        <span className={cn(bar, "h-1.5 w-[50%]")} />
-      </div>
-    </div>,
-    // About: dark block + people tile
-    <div key="1" className="flex h-full gap-2">
-      <div className="flex w-1/2 flex-col justify-center gap-1 rounded-[2px] bg-[#0E1B32] px-2">
-        <span className="block h-1 w-[70%] rounded-[1px] bg-white/80" />
-        <span className="mt-1 flex gap-0.5">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <span key={i} className="h-0.5 w-0.5 rounded-full bg-white/60" />
-          ))}
-          <span className="h-1 w-1 rounded-full bg-[#2FBEA0]" />
-        </span>
-      </div>
-      <div className="flex-1 rounded-[2px] bg-gradient-to-tr from-[#C9D3DE] to-[#8EA0B5]" />
-    </div>,
-    // Services: three cards
-    <div key="2" className="grid h-full grid-cols-3 gap-1.5">
-      {[0, 1, 2].map((i) => (
-        <div key={i} className={cn("flex flex-col gap-1 rounded-[2px] p-1.5", i === 1 ? "bg-[#0E1B32]" : "bg-white")}>
-          <span className={cn("block h-1 w-[80%] rounded-[1px]", i === 1 ? "bg-white" : "bg-[#0E1B32]")} />
-          <span className={cn("block h-1 w-[55%] rounded-[1px]", i === 1 ? "bg-white/60" : "bg-[#0E1B32]/50")} />
-          {i === 1 && <span className="mt-auto h-1.5 w-1.5 rounded-full bg-[#2FBEA0]" />}
-        </div>
-      ))}
-    </div>,
-    // Insights: article thumbs
-    <div key="3" className="flex h-full gap-1.5">
-      {["from-[#DCE3EC] to-[#AFC0D3]", "from-[#1B3052] to-[#3B5C86]", "from-[#2FBEA0]/60 to-[#1A9D8D]"].map((g, i) => (
-        <div key={i} className={cn("flex-1 rounded-[2px] bg-gradient-to-br", g)} />
-      ))}
-    </div>,
-    // Contact: form lines + dot
-    <div key="4" className="flex h-full flex-col justify-center gap-2 px-1">
-      <span className={cn(bar, "h-1.5 w-[80%]")} />
-      <span className="block h-px w-full bg-[#0E1B32]/20" />
-      <span className={cn(bar, "h-1.5 w-[60%]")} />
-      <span className="flex items-center justify-between">
-        <span className={cn(bar, "h-1.5 w-[45%]")} />
-        <span className="h-2.5 w-2.5 rounded-full border border-[#1A9D8D] bg-[#2FBEA0]" />
-      </span>
-    </div>,
-  ];
-  return (
-    <div className="aspect-[16/9] w-full rounded-[3px] bg-[#F2F4F7] p-2.5 transition-transform duration-500 group-hover:-translate-y-1">
-      {layouts[index % layouts.length]}
-    </div>
-  );
-}
+const MenuCanvas = dynamic(() => import("@/components/three/MenuCanvas"), {
+  ssr: false,
+  loading: () => null,
+});
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const router = useRouter();
+  const reducedMotion = useHydratedReducedMotion();
   const introPhase = useIntroPhase();
   const [openedForPath, setOpenedForPath] = useState<string | null>(null);
   const [state, setState] = useState<{
@@ -169,7 +119,7 @@ export function SiteHeader() {
         <div className="relative mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-16">
           <Link
             href="/"
-            aria-label={`${BRAND.name} — Home`}
+            aria-label={`${BRAND.name}, home`}
             className={cn(
               "intro-logo pointer-events-auto shrink-0 transition-opacity duration-300",
               introPhase === "done" ? "opacity-100" : "opacity-0"
@@ -283,56 +233,82 @@ export function SiteHeader() {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
-              className="bg-[#0A1426] pb-32 pt-8 text-white sm:pb-36 sm:pt-10"
+              className="max-h-[calc(100svh-72px)] overflow-y-auto overscroll-contain bg-[#0A1426] pt-6 pb-28 text-white sm:pt-8 sm:pb-32"
+              data-lenis-prevent
             >
-              <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16">
-                <ul className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
-                  {NAV_ITEMS.map((item, index) => {
-                    const active = isActive(item.href);
-                    return (
-                      <motion.li
-                        key={item.href}
-                        initial={{ opacity: 0, y: 18 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.12 + index * 0.05, ease: EDITORIAL_EASE }}
-                      >
-                        <Link
-                          ref={index === 0 ? firstLinkRef : undefined}
-                          href={item.href}
-                          onClick={() => setMenuOpen(false)}
-                          aria-current={active ? "page" : undefined}
-                          className="group block"
+              <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-8 px-6 sm:px-10 lg:grid-cols-[0.8fr_1.6fr] lg:items-center lg:gap-10 lg:px-16">
+                {/* The brand mark with every service around it */}
+                <div className="relative h-[260px] sm:h-[340px] lg:order-2 lg:h-[min(54svh,520px)]">
+                  <MenuCanvas
+                    still={reducedMotion}
+                    onPick={(block) => {
+                      setMenuOpen(false);
+                      router.push(BLOCK_GROUP_HREF[block.group]);
+                    }}
+                  />
+                </div>
+
+                <div className="lg:order-1">
+                  <ul>
+                    {NAV_ITEMS.map((item, index) => {
+                      const active = isActive(item.href);
+                      return (
+                        <motion.li
+                          key={item.href}
+                          initial={{ opacity: 0, y: 18 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.5, delay: 0.12 + index * 0.05, ease: EDITORIAL_EASE }}
                         >
-                          <span className="mb-3 flex items-center gap-2.5 text-[15px] sm:text-base">
+                          <Link
+                            ref={index === 0 ? firstLinkRef : undefined}
+                            href={item.href}
+                            onClick={() => setMenuOpen(false)}
+                            aria-current={active ? "page" : undefined}
+                            className="group flex items-center gap-4 py-1.5 text-[clamp(1.7rem,2.6vw,2.4rem)] leading-[1.15] font-medium tracking-[-0.03em]"
+                          >
                             <span
                               aria-hidden="true"
                               className={cn(
-                                "h-2 w-2 rounded-full",
-                                active ? "bg-[#2FBEA0]" : "border border-white/50"
+                                "h-2.5 w-2.5 shrink-0 rounded-full transition-colors",
+                                active ? "bg-[#2FBEA0]" : "border border-white/45 group-hover:bg-white"
                               )}
                             />
                             {item.label}
-                          </span>
-                          <MenuPreview index={index} />
-                        </Link>
-                      </motion.li>
-                    );
-                  })}
-                </ul>
+                          </Link>
+                        </motion.li>
+                      );
+                    })}
+                  </ul>
 
-                <div className="mt-8 flex flex-wrap gap-2 text-[13px] text-white/80 sm:mt-10">
-                  <a
-                    href={BRAND.contact.emailHref}
-                    className="rounded-[2px] border border-white/20 px-3 py-1.5 transition-colors hover:border-white hover:text-white"
-                  >
-                    {BRAND.contact.email}
-                  </a>
-                  <a
-                    href={BRAND.contact.phoneHref}
-                    className="rounded-[2px] border border-white/20 px-3 py-1.5 transition-colors hover:border-white hover:text-white"
-                  >
-                    {BRAND.contact.phoneDisplay}
-                  </a>
+                  <ul className="mt-6 space-y-1 border-t border-white/12 pt-5 text-[15px]" aria-label="Services">
+                    {SERVICE_CATEGORIES.map((s) => (
+                      <li key={s.id}>
+                        <Link
+                          href={s.pageHref}
+                          onClick={() => setMenuOpen(false)}
+                          className="inline-block py-1 text-white/70 transition-colors hover:text-white"
+                        >
+                          {s.navLabel}
+                          {s.availability === "planned" && <span className="text-white/60"> (coming soon)</span>}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-5 flex flex-wrap gap-2 text-[13px] text-white/80">
+                    <a
+                      href={BRAND.contact.emailHref}
+                      className="rounded-[2px] border border-white/20 px-3 py-1.5 transition-colors hover:border-white hover:text-white"
+                    >
+                      {BRAND.contact.email}
+                    </a>
+                    <a
+                      href={BRAND.contact.phoneHref}
+                      className="rounded-[2px] border border-white/20 px-3 py-1.5 transition-colors hover:border-white hover:text-white"
+                    >
+                      {BRAND.contact.phoneDisplay}
+                    </a>
+                  </div>
                 </div>
               </div>
             </motion.nav>

@@ -1,62 +1,44 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import { BRAND } from "@/data/brand";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { CookieConsentProvider } from "@/components/providers/CookieConsentProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { IntroProvider } from "@/components/intro/IntroLoader";
+import { ORGANIZATION_ID, pageMetadata, SITE_URL } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Cursor3D } from "@/components/cursor/Cursor3D";
 import "./globals.css";
 
-const figtree = Figtree({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Self-hosted (both SIL Open Font License), so a build never depends on Google Fonts.
+const figtree = localFont({
+  src: "./fonts/figtree-latin-var.woff2",
+  weight: "300 900",
   variable: "--font-figtree",
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
+const instrumentSerif = localFont({
+  src: [
+    { path: "./fonts/instrument-serif-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-serif-latin-italic.woff2", weight: "400", style: "italic" },
+  ],
   variable: "--font-instrument-serif",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
+const HOME_TITLE = `eBay, TikTok Shop & AdSense Management | ${BRAND.name}`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://crestoradigital.com"
-  ),
-  title: {
-    default: `${BRAND.name} — ${BRAND.tagline}`,
-    template: `%s | ${BRAND.name}`,
-  },
-  description: BRAND.shortDescription,
+  ...pageMetadata({ title: HOME_TITLE, description: BRAND.shortDescription, path: "/", absoluteTitle: true }),
+  // each page sets its own canonical
+  alternates: undefined,
+  metadataBase: new URL(SITE_URL),
+  title: { default: HOME_TITLE, template: `%s | ${BRAND.name}` },
   applicationName: BRAND.name,
-  keywords: [
-    "Crestora Digital",
-    "Crestora Digital Pvt Ltd",
-    "Digital Asset Management",
-    "eBay Store Management",
-    "Google AdSense Asset Management",
-    "Digital Commerce Operations",
-    "Connecting Capital with Capability",
-  ],
-  openGraph: {
-    title: `${BRAND.name} — ${BRAND.tagline}`,
-    description: BRAND.shortDescription,
-    type: "website",
-    locale: "en_US",
-    siteName: BRAND.name,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `${BRAND.name} — ${BRAND.tagline}` }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${BRAND.name} — ${BRAND.tagline}`,
-    description: BRAND.shortDescription,
-    images: ["/og-image.jpg"],
-  },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
 };
 
 export const viewport: Viewport = {
@@ -84,6 +66,41 @@ export default function RootLayout({
         </a>
 
         <SmoothScrollProvider>
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "@id": ORGANIZATION_ID,
+              logo: `${SITE_URL}/brand/crestora-logo-original.jpg`,
+              name: BRAND.name,
+              alternateName: BRAND.legalName,
+              legalName: BRAND.legalName,
+              slogan: BRAND.tagline,
+              description: BRAND.shortDescription,
+              url: SITE_URL,
+              email: BRAND.contact.email,
+              telephone: BRAND.contact.phoneDisplay,
+              contactPoint: [
+                {
+                  "@type": "ContactPoint",
+                  contactType: "customer inquiries",
+                  telephone: BRAND.contact.phoneDisplay,
+                  email: BRAND.contact.email,
+                  availableLanguage: ["English"],
+                },
+              ],
+            }}
+          />
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: BRAND.name,
+              url: SITE_URL,
+              inLanguage: "en",
+              publisher: { "@id": ORGANIZATION_ID },
+            }}
+          />
           <IntroProvider>
             <CookieConsentProvider>
               <SiteHeader />

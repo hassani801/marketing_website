@@ -8,7 +8,7 @@ export default function NotFound() {
       className="flex min-h-[78vh] items-center bg-[#0E1B32] pt-24 pb-20 text-white"
     >
       <SectionContainer size="narrow">
-        <Eyebrow surface="dark">404 — Page Not Found</Eyebrow>
+        <Eyebrow surface="dark">404 · Page not found</Eyebrow>
         <h1 className="mt-6 text-4xl leading-[1.06] font-medium tracking-[-0.03em] text-white sm:text-6xl">
           This page could not be{" "}
           <span className="font-editorial-italic font-normal">

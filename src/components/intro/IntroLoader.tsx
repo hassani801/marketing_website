@@ -189,8 +189,8 @@ export function IntroProvider({ children }: { children: ReactNode }) {
             </span>
           </div>
           <span ref={markRef} className="site-intro__mark" style={markStyle}>
-            {BRAND.name}
-            <span className="site-intro__dot">.</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={BRAND.logo.darkSrc} alt="" width={BRAND.logo.width} height={BRAND.logo.height} />
           </span>
         </div>
       )}

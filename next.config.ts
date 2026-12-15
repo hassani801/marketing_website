@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
   },
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    return [
+      { source: "/services/ebay", destination: "/services/ebay-store-management", permanent: true },
+      { source: "/services/adsense", destination: "/services/google-adsense", permanent: true },
+      { source: "/services/upcoming", destination: "/services/upcoming-assets", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

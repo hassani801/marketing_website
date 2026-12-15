@@ -408,24 +408,22 @@ body {
   background: #2fbea0;
 }
 .site-intro__mark {
+  --ld-mark: clamp(50px, 4.6vw, 66px);
   position: absolute;
-  top: 36px;
-  margin-top: -0.5em;
-  font-weight: 600;
-  font-size: clamp(30px, 3vw, 44px);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
+  top: 48px;
+  margin-top: calc(var(--ld-mark) / -2);
   transform-origin: 0 50%;
+}
+.site-intro__mark img {
+  display: block;
+  height: var(--ld-mark);
+  width: auto;
 }
 /* align with the header logo column: px-6 / sm:px-10 / lg:px-16, max 1440 */
 .site-intro__mark { left: 24px; }
 @media (min-width: 640px) { .site-intro__mark { left: 40px; } }
 @media (min-width: 1024px) { .site-intro__mark { left: 64px; } }
 @media (min-width: 1440px) { .site-intro__mark { left: calc((100vw - 1440px) / 2 + 64px); } }
-.site-intro__dot {
-  color: #2fbea0;
-}
 
 /* exit choreography */
 .site-intro[data-phase="out"] .site-intro__val {
@@ -450,10 +448,6 @@ body {
   transition:
     transform 0.54s cubic-bezier(0.65, 0, 0.35, 1) 0.14s,
     opacity 0.12s linear 0.67s;
-}
-.site-intro[data-phase="out"] .site-intro__dot {
-  color: transparent;
-  transition: color 0.3s linear 0.2s;
 }
 @media (max-width: 767px) {
   .site-intro[data-phase="out"] .site-intro__panel {

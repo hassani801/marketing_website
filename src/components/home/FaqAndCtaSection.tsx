@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { FAQ_ITEMS, type FaqItem } from "@/data/home";
 import { EDITORIAL_EASE } from "@/components/motion/MotionPrimitives";
@@ -76,20 +76,16 @@ export function FaqAndCtaSection() {
                       aria-hidden="true"
                     />
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
                       <motion.div
                         id={`faq-${item.id}`}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
+                        initial={false}
+                        animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                        aria-hidden={!isOpen}
                         transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
                         className="overflow-hidden"
                       >
                         <p className="max-w-[720px] px-7 pb-7 text-[16px] leading-[1.6] text-[#5B6678]">{item.answer}</p>
                       </motion.div>
-                    )}
-                  </AnimatePresence>
                 </li>
               );
             })}

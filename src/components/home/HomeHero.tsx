@@ -40,10 +40,10 @@ export function HomeHero() {
       >
         <h1 className="text-[clamp(2.9rem,7.2vw,6.6rem)] text-white">
           <span className="display-sans block">
-            <SplitTextReveal text="Connecting Capital" immediate delay={0.1} stagger={0.08} />
+            <SplitTextReveal text="eBay & TikTok Shop" immediate delay={0.1} stagger={0.08} />
           </span>
           <span className="display-serif mt-[0.04em] block text-[1.04em]">
-            <SplitTextReveal text="with Capability." immediate delay={0.3} stagger={0.08} />
+            <SplitTextReveal text="management, AdSense websites." immediate delay={0.3} stagger={0.08} />
           </span>
         </h1>
 
@@ -53,8 +53,9 @@ export function HomeHero() {
           transition={{ duration: 0.7, delay: 0.5, ease: EDITORIAL_EASE }}
           className="mt-8 max-w-[640px] text-[17px] leading-[1.6] text-white/90 sm:text-[19px]"
         >
-          Crestora Digital builds and manages digital assets: eBay stores and Google AdSense
-          publishing properties, run with dedicated handling and transparent reporting.
+          Connecting Capital with Capability. Crestora Digital runs your online store every day,
+          helps you respond to account restrictions and builds content websites for Google AdSense.
+          You own the asset. We do the work and report on it.
         </motion.p>
 
         <motion.div
@@ -63,9 +64,14 @@ export function HomeHero() {
           transition={{ duration: 0.7, delay: 0.62, ease: EDITORIAL_EASE }}
           className="mt-10 flex items-center justify-between"
         >
-          <DotLink href="/contact" surface="dark">
-            Start a conversation
-          </DotLink>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+            <DotLink href="/contact" surface="dark">
+              Start a conversation
+            </DotLink>
+            <DotLink href="/services" surface="dark">
+              Explore our services
+            </DotLink>
+          </div>
 
           <button
             type="button"

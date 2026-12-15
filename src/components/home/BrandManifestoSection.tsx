@@ -6,16 +6,18 @@ import { useHydratedReducedMotion } from "@/components/motion/MotionPrimitives";
 
 // Key words render bright; the rest stay muted — revealed word by word on scroll.
 const SEGMENTS: Array<{ text: string; key?: boolean }> = [
-  { text: "We build" },
-  { text: "eBay stores,", key: true },
-  { text: "run" },
-  { text: "publishing assets,", key: true },
+  { text: "We manage" },
+  { text: "eBay stores", key: true },
+  { text: "and" },
+  { text: "TikTok Shops,", key: true },
+  { text: "build" },
+  { text: "AdSense websites,", key: true },
   { text: "handle the" },
   { text: "daily operations", key: true },
   { text: "and report on them" },
   { text: "in plain language.", key: true },
-  { text: "We are only done when" },
-  { text: "your asset is healthy.", key: true },
+  { text: "Our work is guided by" },
+  { text: "long-term asset health.", key: true },
 ];
 
 const WORDS = SEGMENTS.flatMap((seg) =>

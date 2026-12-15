@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 import { INSIGHT_ARTICLES } from "@/data/insights";
+import { SERVICE_PAGES } from "@/data/service-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    "https://crestoradigital.com";
+  const baseUrl = SITE_URL;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, changeFrequency: "weekly", priority: 1.0 },
@@ -22,5 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...staticRoutes, ...articleRoutes];
+  const serviceRoutes: MetadataRoute.Sitemap = SERVICE_PAGES.map((page) => ({
+    url: `${baseUrl}/services/${page.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...articleRoutes];
 }

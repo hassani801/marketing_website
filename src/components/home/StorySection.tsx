@@ -24,25 +24,25 @@ const CHAPTERS = [
     key: "Capital",
     lead: "Every digital asset",
     accent: "starts with an owner.",
-    body: "You bring the store, the site, or the capital to build one. At first it is a single, promising object with a lot of loose potential around it.",
+    body: "You bring the store, the website or the capital to build one. Around it sit dozens of jobs that someone has to do: listings, orders, suppliers, content, support.",
   },
   {
     key: "Capability",
     lead: "Capability gives it",
     accent: "structure.",
-    body: "We surround it with routines: listing standards, supplier checks, editorial plans and policy compliance, all agreed in writing.",
+    body: "We put every job in its place: listing standards, supplier checks, content plans and policy compliance, all agreed in writing.",
   },
   {
     key: "Operations",
     lead: "Daily operations",
     accent: "keep it moving.",
-    body: "Orders shipped, pages published, issues handled. The routine runs every day, without landing on your desk.",
+    body: "Orders shipped, creators briefed, pages published, returns handled. The routine runs every day without landing on your desk.",
   },
   {
     key: "Reporting",
     lead: "Reporting makes it",
     accent: "visible.",
-    body: "Each period you see what was done, how the asset is doing and what comes next. Plain language, no inflated numbers.",
+    body: "You see the work platform by platform: what was done, how each asset is doing and what comes next. Plain language, no inflated numbers.",
   },
 ];
 
@@ -83,8 +83,8 @@ export function StorySection() {
         </div>
 
         {/* chapter text */}
-        <div className="pointer-events-none relative z-10 mx-auto flex h-full w-full max-w-[1440px] flex-col justify-end px-6 pb-16 sm:px-10 md:justify-center md:pb-0 lg:px-16">
-          <div className="pointer-events-auto max-w-[520px] rounded-[2px] bg-[#0A1426]/90 p-5 md:bg-transparent md:p-0">
+        <div className="pointer-events-none relative z-10 mx-auto flex h-full w-full max-w-[1440px] flex-col justify-end px-6 pb-27 sm:px-10 md:justify-center md:pb-0 lg:px-16">
+          <div className="pointer-events-auto max-w-[520px] lg:max-w-[600px] rounded-[2px] bg-[#0A1426]/90 p-5 md:bg-transparent md:p-0">
             <p className="flex items-center gap-3 text-[14px] text-white/60">
               <span className="serif-upright text-[22px] leading-none text-white">0{chapter + 1}</span>
               <span>/04</span>
@@ -99,13 +99,13 @@ export function StorySection() {
                 exit={{ opacity: 0, y: -22 }}
                 transition={{ duration: 0.42, ease: EDITORIAL_EASE }}
               >
-                <h2 className="mt-6 text-[clamp(2.3rem,4.4vw,4.2rem)] text-white">
+                <h2 className="mt-3 md:mt-6 text-[clamp(2.3rem,4.4vw,4.2rem)] text-white">
                   <span className="display-sans block">{current.lead}</span>
                   <span className="display-serif mt-[0.04em] block text-[1.04em]">{current.accent}</span>
                 </h2>
-                <p className="mt-6 text-[17px] leading-[1.6] text-white/75">{current.body}</p>
+                <p className="mt-3 max-w-[520px] text-[17px] md:mt-6 leading-[1.6] text-white/75">{current.body}</p>
                 {chapter === CHAPTERS.length - 1 && (
-                  <DotLink href="/contact" surface="dark" className="mt-8">
+                  <DotLink href="/contact" surface="dark" className="mt-4 md:mt-8">
                     Start a conversation
                   </DotLink>
                 )}
