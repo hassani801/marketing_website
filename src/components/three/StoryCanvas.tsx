@@ -7,13 +7,10 @@ import * as THREE from "three";
 import type { MotionValue } from "framer-motion";
 import { LogoMark3D, StudioLights, useBlockGeometry, useBlockMaterial } from "@/components/three/brand3d";
 import { Warmup } from "@/components/three/Warmup";
-import { BLOCK_COLUMNS, SERVICE_BLOCKS } from "@/data/service-blocks";
+import { SERVICE_BLOCKS } from "@/data/service-blocks";
 
 const N = SERVICE_BLOCKS.length;
 const X_AXIS = new THREE.Vector3(1, 0, 0);
-const STEP = 0.5;
-const COL = 0.66;
-const BASE = -1.8;
 const FOV = 38;
 const CAM_Z = 7.2;
 const FINALE_CAM_Z = 8.2;
@@ -21,8 +18,7 @@ const RING_RADIUS = 2.3;
 const TRANSITIONS = [
   [0.17, 0.3],
   [0.42, 0.55],
-  [0.66, 0.775],
-  [0.83, 0.94],
+  [0.66, 0.78],
 ];
 
 // Mix platforms and tasks across both rings, with a platform cube near each
@@ -94,13 +90,9 @@ function scatter(stage: Stage): THREE.Vector3[] {
   });
 }
 
-/** The four chapter layouts followed by the closing rings. */
+/** The four chapter layouts, ending directly with the closing rings. */
 function buildStates(stage: Stage): State[][] {
   const loose = scatter(stage);
-  const chart: Array<[number, number]> = [];
-  BLOCK_COLUMNS.forEach((h, col) => {
-    for (let row = 0; row < h; row++) chart.push([col, row]);
-  });
 
   return SERVICE_BLOCKS.map((_, i) => {
     // 0 · Capital: loose services drifting around the brand.
@@ -124,22 +116,14 @@ function buildStates(stage: Stage): State[][] {
       rot: new THREE.Euler(0.15, 0.4, 0.06),
       scale: 0.44,
     };
-    // 3 · Reporting: platform columns; shared operations fold away under the base.
-    const cell = chart[i];
-    const s3: State = cell
-      ? {
-          pos: new THREE.Vector3((cell[0] - 2.5) * COL, BASE + cell[1] * STEP, 0),
-          rot: new THREE.Euler(0, 0, 0),
-          scale: 0.47,
-        }
-      : { pos: new THREE.Vector3(((i % 6) - 2.5) * COL, BASE - 0.5, 0), rot: new THREE.Euler(0, 0, 0), scale: 0 };
+    // 3 · Reporting: closing double rings framing the brand mark.
     const slot = finaleSlots.get(i)!;
-    const s4: State = {
+    const s3: State = {
       pos: new THREE.Vector3(RING_RADIUS, slot.row === 0 ? 1.31 : -1.31, slot.angle),
       rot: new THREE.Euler(),
       scale: 0.56,
     };
-    return [s0, s1, s2, s3, s4];
+    return [s0, s1, s2, s3];
   });
 }
 
@@ -147,14 +131,12 @@ const LOGO_STATES = [
   { pos: new THREE.Vector3(0, 0, 0), scale: 1.2 },
   { pos: new THREE.Vector3(0, 0, 0), scale: 1 },
   { pos: new THREE.Vector3(0, 0, 0), scale: 0.95 },
-  { pos: new THREE.Vector3(-1.5 * COL, 1.3, 0), scale: 0.72 },
   { pos: new THREE.Vector3(0, 0, 0), scale: 0.95 },
 ];
 const CAMERA_STATES = [
   new THREE.Vector3(0, 0.2, CAM_Z),
   new THREE.Vector3(0, 2.2, 7.6),
   new THREE.Vector3(1.2, 1.2, 7.2),
-  new THREE.Vector3(0.4, 0.5, 8.2),
   new THREE.Vector3(0, 0, FINALE_CAM_Z),
 ];
 
@@ -170,7 +152,7 @@ const camTarget = new THREE.Vector3();
 
 function resolve(s: State, k: number, t: number, out: THREE.Vector3, rotation: THREE.Quaternion) {
   const rot = blockRotation;
-  if (k === 4) {
+  if (k === 3) {
     const direction = Math.sign(s.pos.y);
     const angle = s.pos.z + t * 0.12 * direction;
     const z = Math.cos(angle) * s.pos.x;
@@ -221,9 +203,9 @@ function Scene({ progress, reducedMotion }: { progress: MotionValue<number>; red
     const p = THREE.MathUtils.clamp(progress.get(), 0, 1);
     const transition = TRANSITIONS.findIndex(([, end]) => p < end);
     const k = reducedMotion
-      ? (p >= 0.75 ? 4 : Math.floor(p * 4))
-      : (transition === -1 ? 4 : transition);
-    const next = reducedMotion ? k : Math.min(4, k + 1);
+      ? Math.min(3, Math.floor(p * 4))
+      : (transition === -1 ? 3 : transition);
+    const next = reducedMotion ? k : Math.min(3, k + 1);
     const interval = TRANSITIONS[k];
     const local = interval && !reducedMotion ? smooth((p - interval[0]) / (interval[1] - interval[0])) : 0;
 
@@ -266,8 +248,8 @@ function Scene({ progress, reducedMotion }: { progress: MotionValue<number>; red
     }
 
     camTarget.lerpVectors(CAMERA_STATES[k], CAMERA_STATES[next], local);
-    if (!reducedMotion && k < 4) {
-      const parallax = k === 3 ? 1 - local : 1;
+    if (!reducedMotion && k < 3) {
+      const parallax = next === 3 ? 1 - local : 1;
       camTarget.x += pointer.x * 0.5 * parallax;
       camTarget.y += pointer.y * 0.35 * parallax;
     }
