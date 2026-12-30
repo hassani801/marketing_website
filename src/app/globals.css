@@ -66,12 +66,13 @@ body {
   outline-offset: 3px;
 }
 
-/* Editorial two-voice typography helper */
+/* Editorial two-voice typography helper — unified normal heading style */
 .font-editorial-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 
 /* Pointer-aware radial fill button (4px architectural radius inspired by ad.boutique) */
@@ -272,11 +273,11 @@ body {
   line-height: 1;
 }
 .display-serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 
 /* Underlined text link with growing underline */
