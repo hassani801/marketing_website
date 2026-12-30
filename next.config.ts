@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP decodes several times faster than AVIF, which matters while scrolling.
+    formats: ["image/webp"],
   },
   poweredByHeader: false,
   reactStrictMode: true,

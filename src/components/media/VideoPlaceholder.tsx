@@ -9,6 +9,7 @@ import {
   type VideoVisualTheme,
 } from "@/data/videos";
 import { useHydratedReducedMotion } from "@/components/motion/MotionPrimitives";
+import { useSectionCovered } from "@/components/motion/StackSections";
 import { cn } from "@/lib/cn";
 
 export type VideoOverlayVariant = "hero" | "editorial" | "card" | "subtle" | "none";
@@ -123,7 +124,20 @@ export function VideoPlaceholder({
 
   const isDevelopment = process.env.NODE_ENV === "development";
   const shouldPlayVideo = spec.status === "ready" && !videoFailed;
-  const effectivelyPaused = paused || prefersReduced;
+  // Decode only the videos a visitor can see.
+  const [onScreen, setOnScreen] = useState(false);
+  const covered = useSectionCovered();
+  const effectivelyPaused = paused || prefersReduced || !onScreen || covered;
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), {
+      rootMargin: "100px 0px",
+    });
+    io.observe(video);
+    return () => io.disconnect();
+  }, [shouldPlayVideo]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -161,7 +175,6 @@ export function VideoPlaceholder({
           className="absolute inset-0 h-full w-full object-cover"
           src={spec.src}
           poster={spec.posterSrc}
-          autoPlay={!effectivelyPaused}
           muted
           loop
           playsInline

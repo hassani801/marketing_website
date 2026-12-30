@@ -92,7 +92,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-[14px] text-white/55 lg:flex-row lg:items-center lg:gap-8">
+        <div className="mt-16 flex flex-col items-start gap-4 border-t border-white/10 pt-8 text-[14px] text-white/55 lg:flex-row lg:items-center lg:gap-8">
           <BrandLogo surface="dark" className="!h-12" />
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/contact" className="hover:text-white">Contact</Link>
