@@ -63,11 +63,14 @@ export function SiteHeader() {
         if (attr === "dark" || attr === "light") surface = attr;
       }
     }
-    setState({
-      pastHero: y > vh * 0.55,
-      showOrb: y > 160,
-      surface,
-    });
+    const pastHero = y > vh * 0.55;
+    const showOrb = y > 160;
+    // Keep the same object when nothing changed, so scrolling does not re-render the header.
+    setState((prev) =>
+      prev.pastHero === pastHero && prev.showOrb === showOrb && prev.surface === surface
+        ? prev
+        : { pastHero, showOrb, surface }
+    );
   }, [pathname]);
 
   useEffect(() => {

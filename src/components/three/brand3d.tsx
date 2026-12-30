@@ -130,6 +130,15 @@ const GRID = 6; // 6 x 6 tiles
 const TILE = 320;
 const PLATFORM_NAMES = new Set(["eBay", "AdSense", "TikTok Shop", "Etsy", "YouTube", "Vinted"]);
 const COMING_SOON = new Set<ServiceBlock["group"]>(["etsy", "youtube", "vinted"]);
+const PLATFORM_LOGOS = [
+  { label: "eBay", file: "ebay.svg", wordmark: true, background: "#f2f4f7" },
+  { label: "AdSense", file: "adsense.svg", wordmark: false, background: "#f2f4f7" },
+  { label: "TikTok Shop", file: "tiktok.png", wordmark: true, background: "#151923" },
+  { label: "Etsy", file: "etsy.svg", wordmark: true, background: "#f2f4f7" },
+  { label: "YouTube", file: "youtube.svg", wordmark: false, background: "#172c4b" },
+  { label: "Vinted", file: "vinted.svg", wordmark: true, background: "#f2f4f7" },
+];
+type PlatformLogo = (typeof PLATFORM_LOGOS)[number] & { image: HTMLImageElement };
 
 function tileColors(b: ServiceBlock, i: number): [bg: string, ink: string] {
   if (COMING_SOON.has(b.group)) return PLATFORM_NAMES.has(b.label) ? ["#2c5488", "#ffffff"] : ["#1b3052", "#ffffff"];
@@ -137,7 +146,7 @@ function tileColors(b: ServiceBlock, i: number): [bg: string, ink: string] {
   return ["#f2f4f7", "#0e1b32"];
 }
 
-function drawAtlas(canvas: HTMLCanvasElement) {
+function drawAtlas(canvas: HTMLCanvasElement, logos?: Map<string, PlatformLogo>) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const family =
@@ -148,8 +157,24 @@ function drawAtlas(canvas: HTMLCanvasElement) {
     const x = (i % GRID) * TILE;
     const y = Math.floor(i / GRID) * TILE;
     const [bg, ink] = tileColors(b, i);
-    ctx.fillStyle = bg;
+    const logo = logos?.get(b.label);
+    ctx.fillStyle = logo?.background ?? bg;
     ctx.fillRect(x, y, TILE, TILE);
+
+    if (logo) {
+      const { image, wordmark } = logo;
+      const fit = Math.min((wordmark ? 250 : 150) / image.naturalWidth, 132 / image.naturalHeight);
+      const width = image.naturalWidth * fit;
+      const height = image.naturalHeight * fit;
+      const centerY = wordmark ? TILE / 2 : 120;
+      ctx.drawImage(image, x + (TILE - width) / 2, y + centerY - height / 2, width, height);
+      if (!wordmark) {
+        ctx.font = `600 52px ${family}`;
+        ctx.fillStyle = ink;
+        ctx.fillText(b.label, x + TILE / 2, y + 230);
+      }
+      return;
+    }
 
     const words = b.label.split(" ");
     const lines = words.length < 2 ? words : [words.slice(0, -1).join(" "), words[words.length - 1]];
@@ -220,15 +245,23 @@ export function useBlockMaterial() {
 
   useEffect(() => {
     let live = true;
-    // Redraw once the brand typeface is ready.
+    const logos = new Map<string, PlatformLogo>();
+    const redraw = () => {
+      if (!live) return;
+      drawAtlas(canvas, logos);
+      texture.needsUpdate = true;
+    };
     const family = getComputedStyle(document.documentElement).getPropertyValue("--font-figtree").trim();
     if (family) {
-      document.fonts.load(`600 48px ${family}`).then(() => {
-        if (!live) return;
-        drawAtlas(canvas);
-        texture.needsUpdate = true;
-      });
+      document.fonts.load(`600 48px ${family}`).then(redraw, () => {});
     }
+    const assets = PLATFORM_LOGOS.map(async (logo) => {
+      const image = new Image();
+      image.src = `/brand/platforms/${logo.file}`;
+      await image.decode();
+      logos.set(logo.label, { ...logo, image });
+    });
+    void Promise.allSettled(assets).then(redraw);
     return () => {
       live = false;
       texture.dispose();

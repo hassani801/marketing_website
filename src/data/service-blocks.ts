@@ -2,7 +2,7 @@
  * Every 3D block in the scroll story and the menu: one service per block.
  * The first 27 stack into the six platform columns (2, 3, 4, 5, 6, 7 blocks);
  * the platform name sits at the base of its column. The last 9 are shared
- * operations that fold away in the final chapter.
+ * operations that fold away for the chart and rejoin the closing rings.
  * Icon outlines are from lucide (ISC), 24x24 viewBox.
  */
 export interface ServiceBlock {
@@ -11,7 +11,7 @@ export interface ServiceBlock {
   paths: string[];
 }
 
-/** Blocks per column in the final chapter, left to right. */
+/** Blocks per column in the Reporting chart, left to right. */
 export const BLOCK_COLUMNS = [2, 3, 4, 5, 6, 7];
 
 export const SERVICE_BLOCKS: ServiceBlock[] = [

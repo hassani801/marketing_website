@@ -70,8 +70,8 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         // lerp-based smoothing feels continuous with wheels and trackpads;
         // touch keeps the phone's native momentum (syncTouch off), which is
         // the smoothest option on iOS and Android.
-        lerp: 0.085,
-        wheelMultiplier: 0.95,
+        lerp: 0.11,
+        wheelMultiplier: 1,
         orientation: "vertical",
         gestureOrientation: "vertical",
         smoothWheel: true,

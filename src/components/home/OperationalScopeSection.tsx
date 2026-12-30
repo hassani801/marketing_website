@@ -65,7 +65,7 @@ export function OperationalScopeSection() {
                   <div className="transition-transform duration-[900ms] ease-out group-hover:scale-[1.03]">
                     <VideoPlaceholder id={scope.id} aspectRatio="4:5" overlay="card" />
                   </div>
-                  <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-[2px] bg-[#0E1B32]/75 px-3 py-1.5 text-[14px] font-medium text-white backdrop-blur-sm">
+                  <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-[2px] bg-[#0E1B32]/85 px-3 py-1.5 text-[14px] font-medium text-white">
                     <span className="h-2 w-2 rounded-full bg-[#2FBEA0]" aria-hidden="true" />
                     {scope.tag}
                   </span>

@@ -2,15 +2,24 @@
 
 import {
   Children,
+  createContext,
   createRef,
+  useContext,
   useEffect,
   useState,
   type ReactNode,
   type RefObject,
 } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { useHydratedReducedMotion } from "@/components/motion/MotionPrimitives";
 import { cn } from "@/lib/cn";
+
+const CoveredContext = createContext(false);
+
+/** True while the next section fully hides this one: videos and 3D scenes can stop. */
+export function useSectionCovered() {
+  return useContext(CoveredContext);
+}
 
 /**
  * Overlapping scroll: every section sticks once its bottom reaches the bottom
@@ -73,6 +82,8 @@ function StackItem({
     target: isLast ? selfRef : nextRef,
     offset: ["start end", "start start"],
   });
+  const [covered, setCovered] = useState(false);
+  useMotionValueEvent(scrollYProgress, "change", (v) => setCovered(!isLast && v >= 1));
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
   const dim = useTransform(scrollYProgress, [0, 1], [0, 0.55]);
   const animate = !isLast && !reduced;
@@ -86,10 +97,12 @@ function StackItem({
         top,
         zIndex: index + 1,
         scale: animate && !lite ? scale : 1,
+        // Scale the painted layer instead of repainting the whole section every frame.
+        willChange: animate && !lite ? "transform" : undefined,
         transformOrigin: "50% calc(100% - 50vh)",
       }}
     >
-      {children}
+      <CoveredContext.Provider value={covered}>{children}</CoveredContext.Provider>
       {animate && (
         <motion.div
           aria-hidden="true"
