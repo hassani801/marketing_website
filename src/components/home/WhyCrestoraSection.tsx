@@ -24,12 +24,12 @@ export function WhyCrestoraSection() {
                 <Reveal delay={i * 0.05}>
                   <div
                     data-tilt
-                    className="grid grid-cols-[24px_1fr] items-baseline gap-x-4 rounded-[2px] bg-[#F2F4F7] px-6 py-6 sm:px-7"
+                    className="group grid grid-cols-[28px_1fr] items-baseline gap-x-4 rounded-[4px] bg-[#F2F4F7] px-6 py-6 transition-shadow duration-300 hover:shadow-[0_18px_40px_-28px_rgba(14,27,50,0.28)] sm:px-7"
                   >
                     <span className="text-[15px] tabular-nums text-[#5B6678]">{v.index}</span>
                     <div>
-                      <h3 className="text-[22px] leading-[1.25] font-medium tracking-[-0.02em] text-[#0E1B32]">{v.title}</h3>
-                      <p className="mt-2 text-[15px] leading-[1.6] text-[#5B6678]">{v.summary}</p>
+                      <h3 className="topic-heading !text-[clamp(1.3rem,1.6vw,1.55rem)]">{v.title}</h3>
+                      <p className="mt-2.5 text-[15px] leading-[1.6] text-[#5B6678]">{v.summary}</p>
                     </div>
                   </div>
                 </Reveal>

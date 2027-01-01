@@ -91,7 +91,7 @@ export function ServicesSliderSection() {
             data-cursor-label="Open"
             className="group flex min-h-[270px] w-[82vw] shrink-0 snap-start flex-col rounded-[3px] bg-[#F2F4F7] p-7 transition-shadow duration-500 hover:shadow-[0_24px_50px_-28px_rgba(14,27,50,0.35)] sm:w-[340px] lg:w-[343px]"
           >
-            <h3 className="text-[28px] leading-[1.1] font-medium tracking-[-0.03em] text-[#0E1B32]">
+            <h3 className="topic-heading !text-[clamp(1.45rem,2vw,1.8rem)]">
               {card.title}
             </h3>
             <p className="mt-4 text-[15px] leading-[1.6] text-[#5B6678]">{card.text}</p>

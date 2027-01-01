@@ -35,7 +35,7 @@ export function InsightsPreviewSection() {
                 <p className="mt-5 text-[14px] text-[#5B6678]">
                   {article.category} · {article.readTime}
                 </p>
-                <h3 className="mt-2 text-[21px] leading-[1.25] font-medium tracking-[-0.02em] text-[#0E1B32]">
+                <h3 className="topic-heading mt-2.5 !text-[clamp(1.25rem,1.5vw,1.4rem)]">
                   {article.title}
                 </h3>
                 <span className="mt-4 inline-flex items-center gap-2 text-[15px] font-medium text-[#0E1B32]">

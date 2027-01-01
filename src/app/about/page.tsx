@@ -200,8 +200,8 @@ export default function AboutPage() {
             <dl className="space-y-10">
               {CORE_VALUES.map((v, i) => (
                 <Reveal key={v.id} delay={i * 0.04}>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-[180px_1fr] sm:gap-8">
-                    <dt className="text-[17px] font-medium text-[#0E1B32]">{v.title}</dt>
+                  <div className="group grid grid-cols-1 gap-2 sm:grid-cols-[240px_1fr] sm:gap-8">
+                    <dt className="topic-heading !text-[clamp(1.2rem,1.5vw,1.4rem)]">{v.title}</dt>
                     <dd className="text-[15px] leading-[1.6] text-[#5B6678]">{v.summary}</dd>
                   </div>
                 </Reveal>
@@ -293,8 +293,8 @@ export default function AboutPage() {
             <dl className="space-y-10">
               {REPORTING_PRINCIPLES.map((p, i) => (
                 <Reveal key={p.label} delay={i * 0.04}>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-[200px_1fr] sm:gap-8">
-                    <dt className="text-[17px] font-medium text-white">{p.label}</dt>
+                  <div className="group grid grid-cols-1 gap-2 sm:grid-cols-[240px_1fr] sm:gap-8">
+                    <dt className="topic-heading topic-heading-dark !text-[clamp(1.2rem,1.5vw,1.4rem)]">{p.label}</dt>
                     <dd className="text-[15px] leading-[1.6] text-white/65">{p.description}</dd>
                   </div>
                 </Reveal>

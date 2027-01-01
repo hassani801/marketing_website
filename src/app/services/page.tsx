@@ -151,12 +151,15 @@ export default function ServicesPage() {
           <ul className="mt-16">
             {SERVICE_CATEGORIES.map((s) => (
               <li key={s.id} className="border-t border-[#0E1B32]/10 first:border-t-0">
-                <Link href={`#${s.id}`} className="group flex flex-col gap-3 py-8 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="max-w-[560px]">
-                    <p className="text-[16px] font-medium text-[#0E1B32] group-hover:underline">
+                <Link
+                  href={`#${s.id}`}
+                  className="group -mx-4 flex flex-col gap-3 rounded-[4px] px-4 py-8 transition-colors duration-300 hover:bg-white/70 sm:flex-row sm:items-start sm:justify-between"
+                >
+                  <div className="max-w-[600px]">
+                    <p className="topic-heading">
                       {s.title} {s.italicAccent}
                     </p>
-                    <p className="mt-1 text-[14px] leading-[1.55] text-[#5B6678]">{s.shortDescription}</p>
+                    <p className="mt-2.5 text-[15px] leading-[1.6] text-[#5B6678]">{s.shortDescription}</p>
                   </div>
                   <div className="sm:text-right">
                     <p className="serif-upright text-[clamp(2rem,3.4vw,3rem)] leading-none text-[#0E1B32]">
@@ -238,10 +241,10 @@ export default function ServicesPage() {
                   <ol className="mt-12">
                     {service.pillars.map((pillar, idx) => (
                       <Reveal key={pillar.title} delay={idx * 0.04}>
-                        <li className={cn("grid grid-cols-[48px_1fr] gap-4 border-t py-7", dark ? "border-white/12" : "border-[#0E1B32]/10")}>
-                          <span className={cn("text-[14px]", dark ? "text-white/50" : "text-[#5B6678]")}>0{idx + 1}</span>
+                        <li className={cn("group grid grid-cols-[48px_1fr] gap-4 border-t py-7 transition-colors duration-300", dark ? "border-white/12 hover:bg-white/[0.03]" : "border-[#0E1B32]/10 hover:bg-[#F2F4F7]/50")}>
+                          <span className={cn("pt-1 text-[14px] font-medium", dark ? "text-white/50" : "text-[#5B6678]")}>0{idx + 1}</span>
                           <div>
-                            <h3 className={cn("text-[19px] font-medium tracking-[-0.015em]", dark ? "text-white" : "text-[#0E1B32]")}>
+                            <h3 className={cn("topic-heading !text-[clamp(1.25rem,1.65vw,1.5rem)]", dark && "topic-heading-dark")}>
                               {pillar.title}
                             </h3>
                             <p className={cn("mt-2 text-[15px] leading-[1.6]", dark ? "text-white/60" : "text-[#5B6678]")}>

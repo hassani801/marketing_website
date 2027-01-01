@@ -412,6 +412,68 @@ body {
   margin-top: calc(var(--ld-mark) / -2);
   transform-origin: 0 50%;
 }
+
+/* Prominent topic / service / section-item heading with smooth teal hover effect */
+.topic-heading {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: #0e1b32;
+  transition:
+    color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.topic-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: #1a9d8d;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.topic-heading:hover,
+.group:hover .topic-heading,
+.group:focus-visible .topic-heading {
+  color: #1a9d8d;
+  transform: translateX(4px);
+}
+.topic-heading:hover::after,
+.group:hover .topic-heading::after,
+.group:focus-visible .topic-heading::after {
+  transform: scaleX(1);
+}
+
+.topic-heading-dark {
+  color: #ffffff;
+}
+.topic-heading-dark::after {
+  background-color: #2fbea0;
+}
+.topic-heading-dark:hover,
+.group:hover .topic-heading-dark,
+.group:focus-visible .topic-heading-dark {
+  color: #2fbea0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topic-heading,
+  .topic-heading::after {
+    transition: none;
+  }
+  .topic-heading:hover,
+  .group:hover .topic-heading,
+  .group:focus-visible .topic-heading {
+    transform: none;
+  }
+}
 .site-intro__mark img {
   display: block;
   height: var(--ld-mark);

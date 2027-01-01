@@ -65,9 +65,9 @@ export function FaqAndCtaSection() {
                     onClick={() => setOpen(isOpen ? null : item.id)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-${item.id}`}
-                    className="flex w-full cursor-pointer items-center justify-between gap-6 px-7 py-6 text-left"
+                    className="group flex w-full cursor-pointer items-center justify-between gap-6 px-7 py-6 text-left transition-colors duration-200 hover:bg-[#e8edf3]"
                   >
-                    <span className="text-[19px] font-medium tracking-[-0.015em] text-[#0E1B32] sm:text-[21px]">
+                    <span className="text-[20px] font-semibold tracking-[-0.02em] text-[#0E1B32] transition-colors duration-200 group-hover:text-[#1A9D8D] sm:text-[22px]">
                       {item.question}
                     </span>
                     <Plus

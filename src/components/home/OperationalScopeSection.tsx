@@ -70,9 +70,9 @@ export function OperationalScopeSection() {
                     {scope.tag}
                   </span>
                 </div>
-                <span className="mt-5 flex items-center justify-between text-[17px] font-medium text-[#0E1B32]">
-                  {scope.label}
-                  <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden="true" />
+                <span className="mt-5 flex items-center justify-between gap-3">
+                  <span className="topic-heading !text-[clamp(1.2rem,1.4vw,1.35rem)]">{scope.label}</span>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-[#0E1B32] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#1A9D8D]" strokeWidth={1.6} aria-hidden="true" />
                 </span>
               </Link>
             </Reveal>

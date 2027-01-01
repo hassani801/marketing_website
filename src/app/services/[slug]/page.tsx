@@ -176,10 +176,10 @@ export default async function ServiceDetailPage({ params }: Props) {
             </Reveal>
             <ol className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
               {page.steps.map((s, i) => (
-                <li key={s.title}>
+                <li key={s.title} className="group">
                   <span className="serif-upright text-[44px] leading-none text-white/55">{i + 1}</span>
-                  <h3 className="mt-4 text-[20px] font-medium tracking-[-0.02em] text-white">{s.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-white/70">{s.body}</p>
+                  <h3 className="topic-heading topic-heading-dark mt-4 block !text-[clamp(1.25rem,1.6vw,1.5rem)]">{s.title}</h3>
+                  <p className="mt-2.5 text-[15px] leading-[1.6] text-white/70">{s.body}</p>
                 </li>
               ))}
             </ol>
@@ -218,11 +218,11 @@ export default async function ServiceDetailPage({ params }: Props) {
             <ul>
               {related.map((r) => (
                 <li key={r.slug} className="border-t border-[#0E1B32]/10">
-                  <Link href={`/services/${r.slug}`} className="group block py-6">
-                    <span className="text-[20px] font-medium tracking-[-0.02em] text-[#0E1B32] group-hover:underline">
+                  <Link href={`/services/${r.slug}`} className="group -mx-3 block rounded-[4px] px-3 py-6 transition-colors duration-300 hover:bg-white/70">
+                    <span className="topic-heading !text-[clamp(1.25rem,1.6vw,1.5rem)]">
                       {r.navLabel}
                     </span>
-                    <span className="mt-1.5 block text-[15px] leading-[1.55] text-[#5B6678]">{r.groups[0].summary}</span>
+                    <span className="mt-2 block text-[15px] leading-[1.55] text-[#5B6678]">{r.groups[0].summary}</span>
                   </Link>
                 </li>
               ))}
@@ -234,7 +234,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                     <Image src={a.cover} alt="" fill sizes="(min-width: 1024px) 24vw, 50vw" className="object-cover" />
                   </span>
                   <span className="mt-4 block text-[13px] text-[#5B6678]">Guide · {a.readTime}</span>
-                  <span className="mt-1 block text-[18px] leading-[1.3] font-medium tracking-[-0.015em] text-[#0E1B32] group-hover:underline">
+                  <span className="topic-heading mt-1.5 !text-[clamp(1.15rem,1.4vw,1.35rem)]">
                     {a.title}
                   </span>
                 </Link>

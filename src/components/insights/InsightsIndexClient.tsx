@@ -151,7 +151,7 @@ export function InsightsIndexClient() {
                   <span className="h-1.5 w-1.5 rounded-full bg-[#0E1B32]" aria-hidden="true" />
                   {a.category}
                 </p>
-                <p className="mt-1.5 text-[19px] leading-[1.3] font-medium tracking-[-0.015em] text-[#0E1B32] group-hover:underline">
+                <p className="topic-heading mt-1.5 !text-[clamp(1.25rem,1.6vw,1.45rem)]">
                   {a.title}
                 </p>
               </Link>

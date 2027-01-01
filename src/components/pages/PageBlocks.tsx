@@ -208,9 +208,9 @@ export function CardAccordion({
               aria-expanded={isOpen}
               aria-controls={`acc-${item.id}`}
               onClick={() => setOpen(isOpen ? null : item.id)}
-              className="flex w-full cursor-pointer items-center justify-between gap-6 px-6 py-5 text-left sm:px-7"
+              className="group flex w-full cursor-pointer items-center justify-between gap-6 px-6 py-5 text-left transition-colors duration-200 hover:bg-[#f6f8fb] sm:px-7"
             >
-              <span className="text-[17px] font-medium text-[#0E1B32] sm:text-[18px]">
+              <span className="text-[18px] font-semibold tracking-[-0.015em] text-[#0E1B32] transition-colors duration-200 group-hover:text-[#1A9D8D] sm:text-[20px]">
                 {item.question}
               </span>
               <Plus
